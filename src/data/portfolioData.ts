@@ -13,140 +13,132 @@ import type {
 export const personalInfo = {
   name: "Tanveerhusen Malek",
   logoText: "TM",
-  title: "Laravel / PHP Developer",
+  title: "PHP / Laravel Backend Developer",
   location: "Kalol, Gujarat, India",
   email: "tanveermalek587@gmail.com",
   phone: "+91-7622060419",
-  linkedin: "https://www.linkedin.com/in/tanveer-malek",
-  linkedinDisplay: "www.linkedin.com/in/tanveer-malek",
+  linkedin: "https://www.linkedin.com/in/tanveer-malek-86603b264",
+  linkedinDisplay: "www.linkedin.com/in/tanveer-malek-86603b264",
   status: "Open to Opportunities",
   headline: "Building Reliable Web Applications with Laravel & PHP.",
   subHeadline: "Backend-focused developer building practical business applications, API integrations, database-driven systems, and secure application workflows.",
-  aboutParagraph: "Laravel/PHP Developer with hands-on experience in Laravel, Core PHP, MySQL, API integration, authentication, role and permission management, debugging, and real-world business application development.",
-  aboutDetailed: "Laravel/PHP Developer with hands-on experience building and maintaining real-world web applications using Laravel and Core PHP. Experienced in backend development, business logic, API integration, authentication, role and permission management, MySQL database operations, debugging, and application maintenance. Currently working as a Laravel Developer and continuously strengthening backend development, software problem-solving, and real-world application development skills.",
-  whatIWorkWith: [
-    "Laravel",
-    "PHP",
-    "MySQL",
-    "REST APIs",
-    "Authentication",
-    "Permissions",
-    "Firebase",
-    "JavaScript"
-  ]
+  aboutParagraph: "PHP and Laravel Developer with 2+ years of hands-on experience in developing, maintaining and enhancing web applications and business management platforms.",
+  aboutDetailed: "PHP and Laravel Developer with 2+ years of hands-on experience in developing, maintaining and enhancing web applications and business management platforms. Skilled in Core PHP, Laravel, Symfony, CodeIgniter, MySQL, REST API development and third-party API integrations. Experienced in CRM/ERP applications, patient management systems, contractor management platforms and clinic management solutions. Hands-on experience with authentication, role-based access control, database management, AJAX, Firebase, AI API integrations and application debugging."
 };
 
 export const highlightsData = [
-  { label: "2+ Years Professional Experience", icon: "Briefcase" },
-  { label: "6 Month Internship Experience", icon: "GraduationCap" },
-  { label: "Laravel / PHP Focus", icon: "Code2" },
-  { label: "7+ Business Projects", icon: "FolderCheck" }
+  { label: "2+ Years Hands-On Experience", icon: "Briefcase" },
+  { label: "6-Month Internship Included", icon: "GraduationCap" },
+  { label: "PHP / Laravel Focus", icon: "Code2" },
+  { label: "9+ Business Projects", icon: "FolderCheck" }
 ];
 
 export const servicesData: ServiceItem[] = [
   {
     title: "Backend Development",
-    description: "Build and maintain backend functionality using Laravel and Core PHP.",
+    description: "Build backend modules and implement business logic using Core PHP, Laravel, Symfony and CodeIgniter.",
     iconName: "Server"
   },
   {
-    title: "Laravel Development",
-    description: "Develop business applications and backend workflows using Laravel.",
+    title: "Business Platforms",
+    description: "Develop and maintain CRM/ERP, patient, clinic and contractor management applications.",
     iconName: "Layers"
   },
   {
-    title: "API Integration",
-    description: "Integrate third-party APIs and connect external services with application workflows.",
+    title: "API Development & Integration",
+    description: "Develop REST APIs and integrate third-party services such as Firebase, Zendesk, OpenAI, Whisper and SMS gateways.",
     iconName: "Webhook"
   },
   {
     title: "Database Management",
-    description: "Work with MySQL databases, data operations, relationships, and application-driven workflows.",
+    description: "Design and manage MySQL databases, including database operations and query optimization.",
     iconName: "Database"
   },
   {
-    title: "Authentication & Permissions",
-    description: "Implement authentication, role-based access, and permission-based functionality.",
+    title: "Authentication & Security",
+    description: "Implement authentication, authorization, role-based access control and OTP verification.",
     iconName: "ShieldCheck"
   },
   {
     title: "Debugging & Maintenance",
-    description: "Identify application issues, resolve bugs, and improve overall application functionality.",
+    description: "Identify, troubleshoot and resolve application bugs to improve functionality and stability.",
     iconName: "Wrench"
   }
 ];
 
+// Items with highlight: true are shown as the core stack
 export const skillGroupsData: SkillGroup[] = [
   {
-    category: "PRIMARY TECHNOLOGIES",
+    category: "Backend & APIs",
+    icon: "Server",
     items: [
-      { name: "Laravel", level: "Primary", highlight: true },
-      { name: "Core PHP", level: "Primary", highlight: true },
-      { name: "PHP", level: "Primary", highlight: true },
-      { name: "MySQL", level: "Primary", highlight: true }
+      { name: "Core PHP", highlight: true },
+      { name: "Laravel", highlight: true },
+      { name: "REST API Development", highlight: true },
+      { name: "PHP OOP" },
+      { name: "Symfony" },
+      { name: "CodeIgniter" },
+      { name: "JSON" },
+      { name: "Authentication" },
+      { name: "Authorization" },
+      { name: "Role-Based Access Control" },
+      { name: "OTP Verification" }
     ]
   },
   {
-    category: "FRAMEWORKS",
+    category: "Integrations & Tools",
+    icon: "Plug",
     items: [
-      { name: "Laravel", level: "Primary", highlight: true },
-      { name: "CodeIgniter", level: "Basic" },
-      { name: "Symfony", level: "Basic" }
+      { name: "Third-Party API Integration" },
+      { name: "Firebase Notifications" },
+      { name: "Zendesk API" },
+      { name: "OpenAI API" },
+      { name: "Whisper API" },
+      { name: "SMS Gateway Integration" },
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "Composer" },
+      { name: "Postman" }
     ]
   },
   {
-    category: "FRONTEND",
+    category: "Frontend & Mobile",
+    icon: "Monitor",
     items: [
-      { name: "HTML", level: "Working Knowledge" },
-      { name: "CSS", level: "Working Knowledge" },
-      { name: "JavaScript", level: "Working Knowledge" }
+      { name: "HTML5" },
+      { name: "CSS3" },
+      { name: "JavaScript" },
+      { name: "jQuery" },
+      { name: "AJAX" },
+      { name: "Kotlin (Android)" }
     ]
   },
   {
-    category: "BACKEND & APPLICATION WORKFLOWS",
+    category: "Database",
+    icon: "Database",
     items: [
-      { name: "API Integration", level: "Primary" },
-      { name: "Authentication", level: "Primary" },
-      { name: "Role-Based Access (RBAC)", level: "Primary" },
-      { name: "Permission-Based Access", level: "Primary" },
-      { name: "OTP Verification Workflows", level: "Working Knowledge" },
-      { name: "Session Management", level: "Working Knowledge" },
-      { name: "Firebase Notifications", level: "Working Knowledge" },
-      { name: "Business Workflow Development", level: "Primary" }
-    ]
-  },
-  {
-    category: "DATABASE",
-    items: [
-      { name: "MySQL", level: "Primary" },
-      { name: "Database Management & Schema Relations", level: "Primary" }
+      { name: "MySQL", highlight: true },
+      { name: "Database Design" },
+      { name: "Database Management" },
+      { name: "Query Optimization" }
     ]
   }
 ];
 
 export const experienceData: ExperienceItem = {
-  position: "Laravel / PHP Developer",
+  position: "Laravel Developer",
   period: "September 2024 – Present",
-  description: "Working on real-world web applications using Laravel and Core PHP, contributing to backend development, business logic, API integrations, database operations, authentication, permissions, debugging, and application improvements.",
+  description: "Develop and maintain business web applications using Core PHP and Laravel.",
   responsibilities: [
-    "Developed and maintained web applications using Laravel and Core PHP.",
-    "Built backend features and business logic.",
-    "Integrated third-party APIs.",
-    "Worked with MySQL databases and database-driven workflows.",
-    "Implemented authentication functionality.",
-    "Implemented role-based and permission-based access.",
-    "Worked on OTP and verification workflows.",
-    "Integrated Firebase notifications.",
-    "Identified and resolved application bugs.",
-    "Contributed to multiple business applications.",
-    "Improved application functionality through feature development and maintenance."
+    "Build backend modules and implement business logic based on project requirements.",
+    "Develop and integrate REST APIs and third-party services.",
+    "Implement authentication, user management and role-based access functionality.",
+    "Work with MySQL databases, including database operations and query optimization.",
+    "Develop and maintain modules for business management platforms.",
+    "Identify, troubleshoot and resolve application bugs to improve functionality and stability.",
+    "Work with PHP-based frameworks, including Laravel, Symfony and CodeIgniter."
   ],
-  timelineSteps: [
-    "2024",
-    "6-Month Internship Experience",
-    "Laravel / PHP Development",
-    "September 2024 – Present"
-  ]
+  note: "Includes a six-month internship."
 };
 
 export const featuredProjects: Project[] = [
@@ -154,22 +146,16 @@ export const featuredProjects: Project[] = [
     id: "smart-support",
     name: "Smart Support",
     category: "Contractor & Company Management Platform",
-    technology: ["Laravel", "PHP", "MySQL"],
-    description: "Contributed to the development of a Laravel-based platform designed to manage companies, contractors, subscriptions, licensing documents, and administrative workflows.",
+    technology: ["Laravel", "PHP", "MySQL", "JavaScript"],
+    description: "A contractor and company management platform with separate Company, Contractor and Admin modules.",
     keyFeatures: [
-      "Company management",
-      "Contractor registration",
-      "Contractor management",
-      "Document uploads",
-      "Licensing and verification workflow",
-      "Subscription plans",
-      "Contractor limits",
-      "Admin management",
-      "User management",
-      "Database operations",
-      "Business workflows"
+      "Developed a platform with separate Company, Contractor and Admin modules.",
+      "Implemented contractor registration and document upload functionality for licensing and verification.",
+      "Developed contractor management and subscription plans based on contractor limits.",
+      "Built administrative features for managing companies, subscription plans, limits and accounts.",
+      "Worked on database operations, user management and business workflows."
     ],
-    contribution: "Worked on application functionality, database operations, user management, and business workflows.",
+    contribution: "Built contractor registration with licensing documents, subscription plans based on contractor limits, and the administrative features.",
     workflow: [
       "Company",
       "Contractors",
@@ -181,72 +167,75 @@ export const featuredProjects: Project[] = [
     featured: true
   },
   {
+    id: "patientcare",
+    name: "PatientCare",
+    category: "Smart Patient Registration & Management System",
+    technology: ["Laravel", "PHP", "MySQL", "Kotlin (Android)", "SMS SIM Gateway"],
+    description: "A patient management solution to simplify reception operations, reduce manual registration efforts, enable faster patient identification and streamline consultation visit management.",
+    keyFeatures: [
+      "Developed Admin and Staff login with role-based permissions for controlled access to system functionalities.",
+      "Implemented quick patient registration with unique Patient IDs for easy identification and record management.",
+      "Developed existing patient search using Patient ID, mobile number, name and village to avoid duplicate registration.",
+      "Implemented consultation and visit management with doctor/specialist selection, illness details, visit history and previous visit reuse.",
+      "Added optional patient referral details and historical patient data import functionality.",
+      "Developed an Android SMS application using Kotlin with secure device pairing through an 8-digit verification code.",
+      "Integrated SIM-based SMS automation with patient filtering, predefined/custom message templates and background message processing.",
+      "Implemented SMS history tracking with message delivery status."
+    ],
+    contribution: "Developed patient registration, search and visit management, plus a Kotlin Android app for SIM-based SMS automation.",
+    workflow: [
+      "Patient Search",
+      "Registration",
+      "Patient ID",
+      "Consultation",
+      "Visit History"
+    ],
+    secondaryWorkflow: [
+      "Patient Filter",
+      "Message Template",
+      "SIM SMS",
+      "Delivery Status"
+    ],
+    featured: true
+  },
+  {
     id: "consentz",
     name: "Consentz",
     category: "Clinic Management Platform",
-    technology: ["Symfony", "PHP", "MySQL", "Firebase"],
-    description: "Contributed to the development of a Symfony-based clinic management platform supporting patient management, referral workflows, patient document access, permission-based sub-admin functionality, and communication features.",
+    technology: ["Symfony", "PHP", "MySQL", "JavaScript", "AJAX", "Firebase", "Zendesk API", "OpenAI API", "Whisper API"],
+    description: "A clinic management platform covering patient management, referral programs, a patient portal, support tickets and AI-assisted features.",
     keyFeatures: [
-      "Patient management",
-      "Referral program",
-      "Patient panel",
-      "Patient profiles",
-      "Patient document access",
-      "Sub-admin access",
-      "Permission-based functionality",
-      "Firebase notifications",
-      "Chat functionality",
-      "Bug fixing"
+      "Developed patient management, referral programs and patient portal functionality.",
+      "Implemented permission-based Sub-Admin access and Firebase chat notifications.",
+      "Enhanced the existing Treatment Notes feature by adding voice input and audio uploads with backend validation and OpenAI Whisper API transcription.",
+      "Enhanced the existing website template editor with OpenAI API integration, enabling AI-based content and styling changes through natural-language prompts.",
+      "Built centralized Admin Outbox Management for Email and SMS, with AJAX listings, filtering and pagination.",
+      "Implemented environment-based Email and SMS logging to prevent actual notifications from staging environments.",
+      "Integrated Zendesk API for ticket management, replies, internal notes, status updates, search and filtering.",
+      "Resolved application bugs and improved overall system stability."
     ],
-    contribution: "Implemented patient-related functionality, referral features, permission-based access, patient document functionality, Firebase notifications, and bug fixes.",
+    contribution: "Added Whisper voice transcription to Treatment Notes, AI-based template editing, Zendesk ticket management and a centralized Email/SMS outbox.",
     workflow: [
-      "Patient",
-      "Login",
-      "Profile",
-      "Documents"
+      "Treatment Notes",
+      "Voice / Audio Upload",
+      "Validation",
+      "Whisper Transcription"
     ],
     secondaryWorkflow: [
       "Chat",
       "Firebase Notifications"
     ],
     featured: true
-  },
-  {
-    id: "scalitupse",
-    name: "Scalitupse",
-    category: "Core PHP Web Application",
-    technology: ["Core PHP", "JavaScript", "APIs", "MySQL"],
-    description: "Developed a Core PHP web application involving responsive UI, mobile verification, OTP authentication, agent verification, API integration, and an automated call workflow.",
-    keyFeatures: [
-      "Responsive landing page",
-      "Country-code selection",
-      "Mobile number verification",
-      "Agent verification API",
-      "OTP generation",
-      "Session-based OTP verification",
-      "Automated call workflow",
-      "API integration"
-    ],
-    contribution: "Developed the responsive interface and verification workflow, integrated APIs, implemented OTP handling, and worked on the automated call workflow.",
-    workflow: [
-      "User",
-      "Mobile Number",
-      "OTP Generation",
-      "OTP Verification",
-      "Agent Verification",
-      "Automated Call"
-    ],
-    featured: true
   }
 ];
 
 export const additionalProjects: AdditionalProject[] = [
+  { name: "Scalitupse", category: "Core PHP Web Application" },
   { name: "Schoolhouse Grill", category: "Business Application" },
   { name: "Smart Support Bulk", category: "Business Application" },
   { name: "Birth Dairies", category: "Business Application" },
   { name: "FeelMeet", category: "Business Application" },
-  { name: "Sobby", category: "Business Application" },
-  { name: "Other Business Applications", category: "Custom Backend Workflows" }
+  { name: "Sobby", category: "Business Application" }
 ];
 
 export const developmentSteps: DevelopmentStep[] = [
@@ -285,15 +274,15 @@ export const developmentSteps: DevelopmentStep[] = [
 export const whatIBringCards: ValueCard[] = [
   {
     title: "BACKEND FOCUS",
-    description: "Strong focus on Laravel, PHP, business logic, and server-side application development."
+    description: "Strong focus on Core PHP, Laravel, Symfony, business logic, and server-side application development."
   },
   {
     title: "REAL-WORLD EXPERIENCE",
-    description: "Hands-on experience contributing to practical business applications and application workflows."
+    description: "Hands-on experience with CRM/ERP, patient, clinic, and contractor management applications."
   },
   {
     title: "API INTEGRATION",
-    description: "Experience working with third-party APIs, OTP workflows, verification systems, and notifications."
+    description: "Experience integrating Firebase, Zendesk, OpenAI, Whisper, and SMS gateways into business applications."
   },
   {
     title: "PROBLEM SOLVING",
@@ -303,13 +292,13 @@ export const whatIBringCards: ValueCard[] = [
 
 export const educationData: EducationItem[] = [
   {
-    degree: "MASTER OF COMPUTER APPLICATION",
+    degree: "MASTER OF COMPUTER APPLICATIONS (MCA)",
     institution: "LDRP Institute of Technology & Research",
     period: "2022 – 2024",
     cgpa: "7.76"
   },
   {
-    degree: "BACHELOR OF COMMERCE",
+    degree: "BACHELOR OF COMMERCE (B.COM)",
     institution: "Prin. M.C. Shah Commerce College",
     period: "2019 – 2022",
     cgpa: "6.97"

@@ -44,13 +44,14 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Quick Nav */}
-          <div className="md:col-span-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-gray-400">
-            <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="hover:text-[#FF2D20] transition-colors">Home</a>
-            <a href="#about" onClick={(e) => handleNavClick(e, '#about')} className="hover:text-[#FF2D20] transition-colors">About</a>
-            <a href="#skills" onClick={(e) => handleNavClick(e, '#skills')} className="hover:text-[#FF2D20] transition-colors">Skills</a>
-            <a href="#experience" onClick={(e) => handleNavClick(e, '#experience')} className="hover:text-[#FF2D20] transition-colors">Experience</a>
-            <a href="#work" onClick={(e) => handleNavClick(e, '#work')} className="hover:text-[#FF2D20] transition-colors">Work</a>
-            <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="hover:text-[#FF2D20] transition-colors">Contact</a>
+          <div className="md:col-span-4 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-gray-400">
+            <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="py-2 hover:text-[#FF2D20] transition-colors">Home</a>
+            <a href="#about" onClick={(e) => handleNavClick(e, '#about')} className="py-2 hover:text-[#FF2D20] transition-colors">About</a>
+            <a href="#skills" onClick={(e) => handleNavClick(e, '#skills')} className="py-2 hover:text-[#FF2D20] transition-colors">Skills</a>
+            <a href="#experience" onClick={(e) => handleNavClick(e, '#experience')} className="py-2 hover:text-[#FF2D20] transition-colors">Experience</a>
+            <a href="#work" onClick={(e) => handleNavClick(e, '#work')} className="py-2 hover:text-[#FF2D20] transition-colors">Work</a>
+            <a href="#education" onClick={(e) => handleNavClick(e, '#education')} className="py-2 hover:text-[#FF2D20] transition-colors">Education</a>
+            <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="py-2 hover:text-[#FF2D20] transition-colors">Contact</a>
           </div>
 
           {/* Social Links & Back to top */}
@@ -85,7 +86,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-gray-500 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-gray-400 gap-4">
           <p>© 2026 {personalInfo.name}. All rights reserved.</p>
           <p className="flex items-center gap-1.5">
             <span>Built with React, TypeScript & Tailwind CSS</span>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, CheckCircle2 } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { additionalProjects } from '../data/portfolioData';
 
 export const AdditionalWork: React.FC = () => {
@@ -17,7 +17,7 @@ export const AdditionalWork: React.FC = () => {
             </h2>
           </div>
           <p className="text-xs text-gray-400 font-mono max-w-md">
-            Additional backend applications and business solutions contributed to during professional development.
+            These and other business applications contributed to during professional development.
           </p>
         </div>
 
@@ -26,7 +26,7 @@ export const AdditionalWork: React.FC = () => {
           {additionalProjects.map((proj, idx) => (
             <div
               key={idx}
-              className="glass-card p-4 sm:p-5 rounded-xl border border-white/10 flex items-center justify-between hover:border-[#FF2D20]/40 transition-all transform hover:-translate-y-1 group"
+              className="glass-card p-4 sm:p-5 rounded-xl border border-white/10 flex items-center justify-between hover:border-[#FF2D20]/40 group"
             >
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-[#08090B] border border-white/10 text-gray-400 group-hover:text-[#FF2D20] group-hover:border-[#FF2D20]/40 transition-all">
@@ -41,8 +41,6 @@ export const AdditionalWork: React.FC = () => {
                   </span>
                 </div>
               </div>
-
-              <CheckCircle2 className="w-4 h-4 text-gray-600 group-hover:text-emerald-400 transition-colors" />
             </div>
           ))}
         </div>

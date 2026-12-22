@@ -4,11 +4,7 @@ import { LinkedInIcon } from './icons/LinkedInIcon';
 import { personalInfo } from '../data/portfolioData';
 import { CodeVisualizer } from './CodeVisualizer';
 
-interface HeroProps {
-  onOpenResume: () => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
+export const Hero: React.FC = () => {
   const scrollToWork = (e: React.MouseEvent) => {
     e.preventDefault();
     const el = document.getElementById('work');
@@ -34,9 +30,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             
             {/* Status & Category Badges */}
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF2D20]/10 border border-[#FF2D20]/30 text-[#FF2D20] text-xs font-mono font-semibold tracking-wide uppercase">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF2D20]/10 border border-[#FF2D20]/30 text-[#FF2D20] text-xs font-mono font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
-                LARAVEL / PHP DEVELOPER
+                {personalInfo.title}
               </span>
 
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
@@ -65,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <a
                 href="#work"
                 onClick={scrollToWork}
-                className="px-6 py-3.5 rounded-xl bg-[#FF2D20] text-white font-semibold text-sm flex items-center gap-2.5 shadow-[0_0_25px_rgba(255,45,32,0.4)] hover:bg-[#E02619] hover:shadow-[0_0_30px_rgba(255,45,32,0.6)] transition-all transform hover:-translate-y-0.5 cursor-pointer"
+                className="btn btn-primary"
               >
                 <span>View Selected Work</span>
                 <ArrowDown className="w-4 h-4" />
@@ -74,26 +70,27 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <a
                 href="#contact"
                 onClick={scrollToContact}
-                className="px-6 py-3.5 rounded-xl bg-[#12151A] text-white border border-white/10 font-semibold text-sm flex items-center gap-2 hover:bg-[#1A1F26] hover:border-[#FF2D20]/40 transition-all cursor-pointer"
+                className="btn btn-secondary"
               >
                 <span>Let's Connect</span>
                 <Send className="w-4 h-4 text-[#FF2D20]" />
               </a>
 
-              <button
-                onClick={onOpenResume}
-                className="px-5 py-3.5 rounded-xl bg-transparent text-gray-300 hover:text-white border border-dashed border-gray-700 hover:border-[#FF2D20] text-sm font-medium flex items-center gap-2 transition-all cursor-pointer"
+              <a
+                href="/Tanveerhusen-Malek-Resume.pdf"
+                download="Tanveerhusen_Malek_Resume.pdf"
+                className="btn btn-secondary"
               >
                 <FileText className="w-4 h-4 text-[#FF2D20]" />
                 <span>Download Resume</span>
-              </button>
+              </a>
             </div>
 
             {/* Direct Quick Contacts */}
             <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-6 text-sm text-gray-400">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="flex items-center gap-2 hover:text-[#FF2D20] transition-colors"
+                className="py-1 flex items-center gap-2 hover:text-[#FF2D20] transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#FF2D20]" />
                 <span>{personalInfo.email}</span>
@@ -103,11 +100,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-[#FF2D20] transition-colors"
+                className="py-1 flex items-center gap-2 hover:text-[#FF2D20] transition-colors"
               >
                 <LinkedInIcon className="w-4 h-4 text-[#FF2D20]" />
                 <span>LinkedIn Profile</span>
-                <ExternalLink className="w-3 h-3 text-gray-500" />
+                <ExternalLink className="w-3 h-3 text-gray-400" />
               </a>
             </div>
 

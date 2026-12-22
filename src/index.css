@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+}
+
 @layer base {
   :root {
+    color-scheme: dark;
     --bg-primary: #08090B;
     --bg-secondary: #0F1115;
     --bg-card: #12151A;
@@ -22,9 +28,44 @@
   }
 }
 
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border text-sm font-semibold text-white transition-colors cursor-pointer disabled:opacity-50;
+  }
+
+  /* Darker than the accent red so white text reaches 4.5:1 contrast */
+  .btn-primary {
+    @apply bg-[#DC2418] border-transparent hover:bg-[#B91C12];
+  }
+
+  .btn-secondary {
+    @apply bg-[#12151A] border-white/15 hover:border-[#FF2D20];
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid #FF2D20;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {

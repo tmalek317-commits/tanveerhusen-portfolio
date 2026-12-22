@@ -1,5 +1,5 @@
 import React from 'react';
-import { Server, Layers, Webhook, Database, ShieldCheck, Wrench, ArrowUpRight } from 'lucide-react';
+import { Server, Layers, Webhook, Database, ShieldCheck, Wrench } from 'lucide-react';
 import { servicesData } from '../data/portfolioData';
 
 export const WhatIDo: React.FC = () => {
@@ -16,11 +16,11 @@ export const WhatIDo: React.FC = () => {
   };
 
   return (
-    <section className="py-20 bg-[#0F1115] relative border-t border-white/10">
+    <section className="py-16 md:py-20 bg-[#0F1115] relative border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12 space-y-3">
           <span className="inline-block px-3 py-1 rounded-md bg-[#FF2D20]/10 border border-[#FF2D20]/20 text-[#FF2D20] text-xs font-mono font-semibold uppercase">
             Services & Expertise
           </span>
@@ -37,14 +37,14 @@ export const WhatIDo: React.FC = () => {
           {servicesData.map((service, idx) => (
             <div
               key={idx}
-              className="glass-card p-6 sm:p-7 rounded-2xl border border-white/10 hover:border-[#FF2D20]/40 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group"
+              className="glass-card p-5 sm:p-6 rounded-2xl border border-white/10 hover:border-[#FF2D20]/40 flex flex-col justify-between group"
             >
               <div>
-                <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center justify-between mb-4">
                   <div className="p-3 rounded-xl bg-[#08090B] border border-white/10 group-hover:border-[#FF2D20]/50 transition-all">
                     {getServiceIcon(service.iconName)}
                   </div>
-                  <span className="text-xs font-mono text-gray-500 group-hover:text-[#FF2D20] transition-colors">
+                  <span className="text-xs font-mono text-gray-400 group-hover:text-[#FF2D20] transition-colors">
                     0{idx + 1}
                   </span>
                 </div>
@@ -56,11 +56,6 @@ export const WhatIDo: React.FC = () => {
                 <p className="text-gray-400 text-sm leading-relaxed">
                   {service.description}
                 </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-500 font-mono">
-                <span>Production Workflows</span>
-                <ArrowUpRight className="w-4 h-4 text-gray-600 group-hover:text-[#FF2D20] transition-colors transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </div>
           ))}

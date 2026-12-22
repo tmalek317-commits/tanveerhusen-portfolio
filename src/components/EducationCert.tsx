@@ -4,7 +4,7 @@ import { educationData, certificationsData } from '../data/portfolioData';
 
 export const EducationCert: React.FC = () => {
   return (
-    <section id="education" className="py-20 bg-[#08090B] relative">
+    <section id="education" className="py-16 md:py-20 bg-[#08090B] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -43,7 +43,7 @@ export const EducationCert: React.FC = () => {
                     </h3>
 
                     <p className="text-sm font-medium text-gray-300 flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-gray-500" />
+                      <BookOpen className="w-4 h-4 text-gray-400" />
                       {edu.institution}
                     </p>
                   </div>
@@ -57,7 +57,7 @@ export const EducationCert: React.FC = () => {
             <div className="space-y-3">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FF2D20]/10 border border-[#FF2D20]/20 text-[#FF2D20] text-xs font-mono font-semibold uppercase">
                 <Award className="w-3.5 h-3.5" />
-                Verified Learning
+                Certifications & Courses
               </span>
               <h2 className="text-3xl font-extrabold text-white tracking-tight">
                 Certifications

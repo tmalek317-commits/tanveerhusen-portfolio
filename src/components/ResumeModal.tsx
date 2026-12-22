@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
-import { X, Printer, CheckCircle2, Mail, Phone, MapPin, Code2, Briefcase, GraduationCap, Award } from 'lucide-react';
+import React from 'react';
+import { X, Printer, CheckCircle2, Mail, Phone, MapPin, Code2, Briefcase, GraduationCap, Award, FolderCheck } from 'lucide-react';
 import { LinkedInIcon } from './icons/LinkedInIcon';
-import { personalInfo, experienceData, educationData, certificationsData } from '../data/portfolioData';
+import { personalInfo, skillGroupsData, experienceData, featuredProjects, additionalProjects, educationData, certificationsData } from '../data/portfolioData';
+import { useModalDialog } from '../hooks/useModalDialog';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -9,19 +10,7 @@ interface ResumeModalProps {
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => {
-      document.body.style.overflow = 'auto';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
+  const dialogRef = useModalDialog(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -30,10 +19,21 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+      onMouseDown={(e) => {
+        if (e.target !== e.currentTarget) return;
+        e.preventDefault(); // keep the focus that closing restores
+        onClose();
+      }}
+    >
       <div
-        className="bg-[#0F1115] border border-white/15 w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl overflow-y-auto flex flex-col justify-between scrollbar-thin text-gray-200"
-        onClick={(e) => e.stopPropagation()}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resume-modal-title"
+        tabIndex={-1}
+        className="focus:outline-none bg-[#0F1115] border border-white/15 w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl overflow-y-auto flex flex-col justify-between scrollbar-thin text-gray-200"
       >
         {/* Header Bar */}
         <div className="sticky top-0 z-20 bg-[#12151A] px-6 py-4 border-b border-white/10 flex items-center justify-between">
@@ -42,7 +42,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <Code2 className="w-5 h-5" />
             </span>
             <div>
-              <h3 className="text-lg font-bold text-white tracking-tight">
+              <h3 id="resume-modal-title" className="text-lg font-bold text-white tracking-tight">
                 Resume Overview
               </h3>
               <span className="text-xs text-gray-400 font-mono">Tanveerhusen Malek</span>
@@ -60,6 +60,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
             <button
               onClick={onClose}
+              aria-label="Close"
               className="p-2 rounded-xl bg-[#08090B] border border-white/10 text-gray-400 hover:text-white hover:border-[#FF2D20] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -111,14 +112,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               Technical Skills Summary
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-lg bg-[#08090B] border border-white/5">
-                <span className="font-bold text-[#FF2D20] font-mono block mb-1">Primary Backend:</span>
-                <span className="text-gray-300">Laravel, Core PHP, PHP, MySQL, REST APIs</span>
-              </div>
-              <div className="p-3 rounded-lg bg-[#08090B] border border-white/5">
-                <span className="font-bold text-sky-400 font-mono block mb-1">Application Workflows:</span>
-                <span className="text-gray-300">Authentication, Role & Permission Access, OTP Verification, Firebase</span>
-              </div>
+              {skillGroupsData.map((group) => (
+                <div key={group.category} className="p-3 rounded-lg bg-[#08090B] border border-white/5">
+                  <span className="font-bold text-[#FF2D20] font-mono block mb-1">{group.category}</span>
+                  <span className="text-gray-300">{group.items.map((skill) => skill.name).join(', ')}</span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -133,7 +132,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <div className="flex justify-between items-start flex-wrap gap-2">
                 <div>
                   <h3 className="text-base font-bold text-white">{experienceData.position}</h3>
-                  <span className="text-xs text-[#FF2D20] font-mono font-semibold">Backend Engineering Contributions</span>
                 </div>
                 <span className="text-xs text-gray-400 font-mono bg-[#12151A] px-2.5 py-1 rounded">
                   {experienceData.period}
@@ -152,7 +150,38 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   </li>
                 ))}
               </ul>
+
+              {experienceData.note && (
+                <p className="text-xs text-gray-400">{experienceData.note}</p>
+              )}
             </div>
+          </div>
+
+          {/* Projects */}
+          <div className="space-y-4">
+            <h2 className="text-xs font-bold text-gray-400 font-mono uppercase tracking-wider flex items-center gap-2">
+              <FolderCheck className="w-4 h-4 text-[#FF2D20]" />
+              Key Projects
+            </h2>
+
+            {featuredProjects.map((project) => (
+              <div key={project.id} className="p-5 rounded-xl bg-[#08090B] border border-white/10 space-y-3">
+                <div>
+                  <h3 className="text-base font-bold text-white">{project.name} – {project.category}</h3>
+                  <span className="text-xs text-[#FF2D20] font-mono">{project.technology.join(', ')}</span>
+                </div>
+                <ul className="list-disc pl-4 space-y-1.5 text-xs text-gray-300">
+                  {project.keyFeatures.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            <p className="text-xs text-gray-300">
+              <span className="font-bold text-white">Additional projects:</span>{' '}
+              {additionalProjects.map((project) => project.name).join(', ')} and other business applications.
+            </p>
           </div>
 
           {/* Education & Certifications Grid */}
@@ -199,13 +228,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         <div className="bg-[#12151A] px-6 py-4 border-t border-white/10 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-gray-800 text-gray-300 text-xs font-mono font-medium hover:text-white transition-colors cursor-pointer"
+            className="btn btn-secondary"
           >
             Close Window
           </button>
           <button
             onClick={handlePrint}
-            className="px-5 py-2 rounded-xl bg-[#FF2D20] text-white text-xs font-mono font-semibold flex items-center gap-1.5 hover:bg-[#E02619] transition-colors cursor-pointer"
+            className="btn btn-primary"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Resume PDF</span>

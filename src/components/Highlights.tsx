@@ -16,11 +16,11 @@ export const Highlights: React.FC = () => {
   return (
     <section className="py-8 bg-[#0F1115] border-y border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
           {highlightsData.map((item, idx) => (
             <div
               key={idx}
-              className="glass-card p-4 rounded-xl flex items-center gap-3.5 hover:border-[#FF2D20]/40 transition-all transform hover:-translate-y-1"
+              className="glass-card p-4 rounded-xl flex items-center gap-3.5 hover:border-[#FF2D20]/40"
             >
               <div className="p-2.5 rounded-lg bg-[#08090B] border border-white/10 flex-shrink-0">
                 {getIcon(idx)}
@@ -29,7 +29,6 @@ export const Highlights: React.FC = () => {
                 <span className="text-sm font-semibold text-white tracking-tight block leading-snug">
                   {item.label}
                 </span>
-                <span className="text-[11px] text-gray-500 font-mono">Verified Experience</span>
               </div>
             </div>
           ))}

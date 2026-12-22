@@ -18,9 +18,9 @@ export interface AdditionalProject {
 
 export interface SkillGroup {
   category: string;
+  icon: 'Server' | 'Plug' | 'Monitor' | 'Database';
   items: {
     name: string;
-    level?: 'Primary' | 'Working Knowledge' | 'Basic';
     highlight?: boolean;
   }[];
 }
@@ -30,7 +30,7 @@ export interface ExperienceItem {
   period: string;
   description: string;
   responsibilities: string[];
-  timelineSteps: string[];
+  note?: string;
 }
 
 export interface EducationItem {

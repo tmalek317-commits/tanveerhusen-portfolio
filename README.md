@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# Tanveerhusen Malek – Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio of Tanveerhusen Malek, PHP / Laravel Backend Developer.
 
-Currently, two official plugins are available:
+Live site: https://tanveerhusen-portfolio.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech
 
-## React Compiler
+React 19, TypeScript, Vite, Tailwind CSS 4, and a small Express + Nodemailer API for the contact form.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+cp .env.example .env   # fill in your SMTP settings
+npm run dev            # site on http://localhost:5173
+node server.js         # contact form API on http://localhost:3001
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+If the API is not running, the contact form falls back to FormSubmit.
+
+## Other commands
+
+```bash
+npm run build     # production build in dist/
+npm run preview   # serve the production build
+npm run lint
+```
+
+## Updating content
+
+- Text, skills, projects and experience: `src/data/portfolioData.ts`
+- Resume behind the "Download Resume" button: replace `public/Tanveerhusen-Malek-Resume.pdf`, keeping the file name
+- Link preview image: `public/og-image.png` (1200 × 630)
+
+Never commit `.env`.

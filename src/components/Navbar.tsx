@@ -80,8 +80,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               <span className="font-bold text-white text-sm sm:text-base tracking-tight leading-none group-hover:text-[#FF2D20] transition-colors truncate">
                 {personalInfo.name}
               </span>
-              <span className="text-[11px] sm:text-xs text-gray-400 font-mono mt-1 truncate">
-                Laravel / PHP Dev
+              <span className="text-xs text-gray-400 font-mono mt-1 truncate">
+                PHP / Laravel Developer
               </span>
             </div>
           </a>
@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
                 else onOpenContact();
               }}
-              className="px-5 py-2 rounded-xl bg-[#FF2D20] text-white font-medium text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(255,45,32,0.3)] hover:bg-[#E02619] hover:shadow-[0_0_25px_rgba(255,45,32,0.5)] transition-all transform hover:-translate-y-0.5 cursor-pointer"
+              className="btn btn-primary"
             >
               <span>Let's Talk</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -124,6 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
               className="p-2 rounded-xl bg-[#12151A] border border-white/10 text-gray-300 hover:text-white hover:border-[#FF2D20]/50 transition-all cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-6 h-6 text-[#FF2D20]" /> : <Menu className="w-6 h-6" />}
@@ -159,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 const contactEl = document.getElementById('contact');
                 if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="w-full py-3 rounded-xl bg-[#FF2D20] text-white font-medium text-center flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,45,32,0.4)]"
+              className="btn btn-primary w-full"
             >
               <span>Let's Talk</span>
               <ArrowUpRight className="w-4 h-4" />
