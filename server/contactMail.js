@@ -75,7 +75,8 @@ export async function handleContact(input, ip, mailer) {
       from: { name: `${fields.name} (Portfolio)`, address: process.env.SMTP_USER },
       replyTo: { name: fields.name, address: fields.email },
       to: process.env.RECEIVER_EMAIL,
-      subject: `Portfolio message: ${fields.subject}`,
+      // The visitor's own subject can be long, so it is shown inside the email instead
+      subject: `New portfolio message from ${fields.name}`,
       text: contactEmailText(fields),
       html: contactEmailHtml(fields),
     });
