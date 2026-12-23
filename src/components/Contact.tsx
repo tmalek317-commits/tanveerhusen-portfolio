@@ -77,6 +77,7 @@ export const Contact: React.FC = () => {
         showError(data.message);
         return;
       }
+      console.warn(`SMTP email failed (${data.code}), trying FormSubmit instead.`);
     } catch {
       console.warn('Email API unavailable, trying FormSubmit instead.');
     }

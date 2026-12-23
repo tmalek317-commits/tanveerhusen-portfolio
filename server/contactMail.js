@@ -35,6 +35,14 @@ export function getTransporter() {
     secure: port === 465,
     requireTLS: true, // on port 587, refuse to send anything unencrypted
     auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    // Stay logged in between messages. Not on Vercel, where a paused function
+    // would wake up holding a connection that Gmail has already closed
+    pool: !process.env.VERCEL,
+    maxConnections: 1,
+    // Give up early so the visitor is not left waiting for the backup
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 15000,
   });
   return transporter;
 }
@@ -60,7 +68,9 @@ export async function handleContact(input, ip, mailer) {
 
   try {
     const missing = missingEnv();
-    if (!mailer && missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`);
+    if (!mailer && missing.length) {
+      throw Object.assign(new Error(`Missing environment variables: ${missing.join(', ')}`), { code: 'MISSING_SETTINGS' });
+    }
     await (mailer ?? getTransporter()).sendMail({
       from: { name: `${fields.name} (Portfolio)`, address: process.env.SMTP_USER },
       replyTo: { name: fields.name, address: fields.email },
@@ -72,6 +82,8 @@ export async function handleContact(input, ip, mailer) {
     return reply(200, true, 'Email delivered successfully!');
   } catch (error) {
     console.error('Failed to send contact email:', error);
-    return reply(500, false, 'Failed to send email.');
+    const failure = reply(500, false, 'Failed to send email.');
+    failure.body.code = error.code ?? 'UNKNOWN'; // such as EAUTH for a wrong password
+    return failure;
   }
 }
