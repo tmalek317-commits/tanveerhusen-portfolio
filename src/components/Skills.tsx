@@ -6,12 +6,7 @@ export const Skills = () => {
 
   return (
     <section id="skills" ref={scope} className="wrap py-24 md:py-36">
-      <div className="mb-12 flex flex-col gap-4 md:mb-20 lg:flex-row lg:items-end lg:justify-between">
-        <h2 data-lines className="title">Technical skills</h2>
-        <p data-rise className="max-w-sm text-lg leading-relaxed text-body">
-          The languages, frameworks and services I build with. My core stack is in <span className="font-bold text-accent">gold</span>.
-        </p>
-      </div>
+      <h2 data-lines className="title mb-12 md:mb-20">Technical skills</h2>
 
       {skillGroupsData.map((group) => (
         <div key={group.category} className="relative grid gap-4 py-8 lg:grid-cols-[16rem_1fr] lg:gap-10 lg:py-10">

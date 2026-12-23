@@ -60,7 +60,7 @@ export const Contact: React.FC = () => {
 
     setStatus('submitting');
 
-    // 1. Try the Express email API
+    // 1. Send through our own SMTP email API
     try {
       const res = await fetch('/api/send-email', {
         method: 'POST',
@@ -81,7 +81,7 @@ export const Contact: React.FC = () => {
       console.warn('Email API unavailable, trying FormSubmit instead.');
     }
 
-    // 2. Fall back to FormSubmit
+    // 2. Only if that API is down, use FormSubmit so the message is not lost
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
         method: 'POST',

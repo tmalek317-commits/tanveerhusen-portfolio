@@ -13,11 +13,10 @@ React 19, TypeScript, Vite, Tailwind CSS 4, GSAP, and a small Express + Nodemail
 ```bash
 npm install
 cp .env.example .env   # fill in your SMTP settings
-npm run dev            # site on http://localhost:5173
-node server.js         # contact form API on http://localhost:3001
+npm run dev            # site on http://localhost:5173 and the contact form API on http://localhost:3001
 ```
 
-If the API is not running, the contact form falls back to FormSubmit.
+On Vercel the form uses `api/send-email.js`, which needs the same variables as `.env.example` (except `PORT`) under Settings → Environment Variables. If the email API is down, the form falls back to FormSubmit.
 
 ## Other commands
 
