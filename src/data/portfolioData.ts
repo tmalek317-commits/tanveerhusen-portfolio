@@ -18,20 +18,14 @@ export const personalInfo = {
   email: "tanveermalek587@gmail.com",
   phone: "+91-7622060419",
   linkedin: "https://www.linkedin.com/in/tanveer-malek-86603b264",
-  linkedinDisplay: "www.linkedin.com/in/tanveer-malek-86603b264",
+  linkedinDisplay: "linkedin.com/in/tanveer-malek-86603b264",
   status: "Open to Opportunities",
   headline: "Building Reliable Web Applications with Laravel & PHP.",
-  subHeadline: "Backend-focused developer building practical business applications, API integrations, database-driven systems, and secure application workflows.",
+  subHeadline: "I build and maintain patient, clinic and contractor management systems with Laravel and PHP, including the REST APIs, MySQL databases and role-based access behind them.",
   aboutParagraph: "PHP and Laravel Developer with 2+ years of hands-on experience in developing, maintaining and enhancing web applications and business management platforms.",
-  aboutDetailed: "PHP and Laravel Developer with 2+ years of hands-on experience in developing, maintaining and enhancing web applications and business management platforms. Skilled in Core PHP, Laravel, Symfony, CodeIgniter, MySQL, REST API development and third-party API integrations. Experienced in CRM/ERP applications, patient management systems, contractor management platforms and clinic management solutions. Hands-on experience with authentication, role-based access control, database management, AJAX, Firebase, AI API integrations and application debugging."
+  aboutDetailed: "I'm a PHP and Laravel developer with 2+ years of hands-on experience building, maintaining and improving business web applications. My work covers CRM/ERP, patient, clinic and contractor management systems. I also connect them to services such as Firebase, Zendesk, OpenAI and SMS gateways, and track down the bugs that slow people down."
 };
 
-export const highlightsData = [
-  { label: "2+ Years Hands-On Experience", icon: "Briefcase" },
-  { label: "6-Month Internship Included", icon: "GraduationCap" },
-  { label: "PHP / Laravel Focus", icon: "Code2" },
-  { label: "9+ Business Projects", icon: "FolderCheck" }
-];
 
 export const servicesData: ServiceItem[] = [
   {
@@ -164,6 +158,12 @@ export const featuredProjects: Project[] = [
       "Subscription",
       "Administration"
     ],
+    cover: { src: "/projects/smart-support-cover.webp", width: 1350, height: 585, alt: "Smart Support admin dashboard with contractor, company and document compliance totals", caption: "Admin dashboard" },
+    screens: [
+      { src: "/projects/smart-support-contractors.webp", width: 1350, height: 590, alt: "Contractor list with approved, pending and rejected statuses", caption: "Contractor list with approval status" },
+      { src: "/projects/smart-support-documents.webp", width: 1350, height: 567, alt: "Contractor document page showing missing and pending documents", caption: "Licence and document upload tracking" },
+      { src: "/projects/smart-support-plans.webp", width: 1350, height: 570, alt: "Subscription plans page with contractor limits for each plan", caption: "Subscription plans based on contractor limits" }
+    ],
     featured: true
   },
   {
@@ -190,11 +190,15 @@ export const featuredProjects: Project[] = [
       "Consultation",
       "Visit History"
     ],
-    secondaryWorkflow: [
-      "Patient Filter",
-      "Message Template",
-      "SIM SMS",
-      "Delivery Status"
+    secondaryWorkflow: {
+      label: "SMS messages",
+      steps: ["Patient Filter", "Message Template", "SIM SMS", "Delivery Status"]
+    },
+    cover: { src: "/projects/patientcare-cover.webp", width: 1350, height: 594, alt: "PatientCare patient directory filtered by mobile number", caption: "Patient search" },
+    screens: [
+      { src: "/projects/patientcare-registration.webp", width: 1350, height: 582, alt: "Registration confirmation showing the assigned Patient ID", caption: "Registration with a unique Patient ID" },
+      { src: "/projects/patientcare-sender.webp", width: 1350, height: 532, alt: "Message sender with SMS device, template and message fields", caption: "SMS sender with message templates" },
+      { src: "/projects/patientcare-sms-app.webp", width: 720, height: 1187, alt: "Android app paired with the server, with a log showing a message sent", caption: "Kotlin Android app that sends SMS from the SIM card" }
     ],
     featured: true
   },
@@ -216,24 +220,29 @@ export const featuredProjects: Project[] = [
     ],
     contribution: "Added Whisper voice transcription to Treatment Notes, AI-based template editing, Zendesk ticket management and a centralized Email/SMS outbox.",
     workflow: [
-      "Treatment Notes",
-      "Voice / Audio Upload",
-      "Validation",
-      "Whisper Transcription"
+      "Website Template",
+      "Written Prompt",
+      "OpenAI API",
+      "Content & Style Update"
     ],
-    secondaryWorkflow: [
-      "Chat",
-      "Firebase Notifications"
+    secondaryWorkflow: {
+      label: "Treatment Notes",
+      steps: ["Voice / Audio Upload", "Validation", "Whisper Transcription"]
+    },
+    cover: { src: "/projects/consentz-cover.webp", width: 1344, height: 596, alt: "Consentz website template editor with an AI assistant changing the page from a typed request", caption: "AI website template editor" },
+    screens: [
+      { src: "/projects/consentz-editor.webp", width: 1340, height: 591, alt: "Website template editor with layout, text, image and video blocks", caption: "Website template editor" },
+      { src: "/projects/consentz-outbox.webp", width: 1343, height: 554, alt: "Admin outbox listing SMS messages with provider, clinic and date", caption: "Admin Outbox for Email and SMS" }
     ],
     featured: true
   }
 ];
 
 export const additionalProjects: AdditionalProject[] = [
-  { name: "Scalitupse", category: "Core PHP Web Application" },
+  { name: "Scaleitupse", category: "Core PHP Web Application" },
   { name: "Schoolhouse Grill", category: "Business Application" },
   { name: "Smart Support Bulk", category: "Business Application" },
-  { name: "Birth Dairies", category: "Business Application" },
+  { name: "Birth Diaries", category: "Business Application" },
   { name: "FeelMeet", category: "Business Application" },
   { name: "Sobby", category: "Business Application" }
 ];
@@ -292,13 +301,13 @@ export const whatIBringCards: ValueCard[] = [
 
 export const educationData: EducationItem[] = [
   {
-    degree: "MASTER OF COMPUTER APPLICATIONS (MCA)",
+    degree: "Master of Computer Applications (MCA)",
     institution: "LDRP Institute of Technology & Research",
     period: "2022 – 2024",
     cgpa: "7.76"
   },
   {
-    degree: "BACHELOR OF COMMERCE (B.COM)",
+    degree: "Bachelor of Commerce (B.Com)",
     institution: "Prin. M.C. Shah Commerce College",
     period: "2019 – 2022",
     cgpa: "6.97"
@@ -307,11 +316,11 @@ export const educationData: EducationItem[] = [
 
 export const certificationsData: CertificationItem[] = [
   {
-    title: "DATABASE MANAGEMENT SYSTEM",
+    title: "Database Management System",
     issuer: "Great Learning"
   },
   {
-    title: "JAVA DEVELOPMENT COURSE",
+    title: "Java Development Course",
     issuer: "QSpiders"
   }
 ];

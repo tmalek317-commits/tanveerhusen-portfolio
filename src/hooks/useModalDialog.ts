@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { lockScroll } from '../lib/scroll';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -20,8 +21,7 @@ export function useModalDialog(isOpen: boolean, onClose: () => void) {
     if (!isOpen || !dialog) return;
 
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlock = lockScroll();
     dialog.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -53,8 +53,8 @@ export function useModalDialog(isOpen: boolean, onClose: () => void) {
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      previouslyFocused?.focus();
+      unlock();
+      previouslyFocused?.focus({ preventScroll: true });
     };
   }, [isOpen]);
 

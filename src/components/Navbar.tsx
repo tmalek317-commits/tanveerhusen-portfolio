@@ -1,173 +1,95 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Menu } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { canMove, gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/gsap';
+import { Magnetic } from './motion/Magnetic';
+import { SiteMenu } from './SiteMenu';
+import { ThemeToggle } from './ThemeToggle';
 
-interface NavbarProps {
-  onOpenContact: () => void;
-}
+const quickLinks = [
+  { name: 'Projects', href: '#work' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Contact', href: '#contact' },
+];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
+/** Full header at the top of the page; only the round controls stay after that */
+export const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const scope = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-
-      const sections = ['home', 'about', 'skills', 'experience', 'work', 'education', 'contact'];
-      const scrollPosition = window.scrollY + 200;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const trigger = ScrollTrigger.create({
+      start: 120,
+      end: 'max',
+      onToggle: (self) => setScrolled(self.isActive || self.progress === 1),
+    });
+    return () => trigger.kill();
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home', id: 'home' },
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'Skills', href: '#skills', id: 'skills' },
-    { name: 'Experience', href: '#experience', id: 'experience' },
-    { name: 'Work', href: '#work', id: 'work' },
-    { name: 'Education', href: '#education', id: 'education' },
-    { name: 'Contact', href: '#contact', id: 'contact' },
-  ];
+  // On phones and tablets the round controls cover content, so they step aside
+  // while scrolling down and return on the way up, or when focused
+  useGSAP(
+    () => {
+      gsap.matchMedia().add('(max-width: 1023.98px)', () => {
+        const controls = scope.current!.querySelector<HTMLElement>('[data-controls]')!;
+        let hidden = false;
+        const hide = (next: boolean) => {
+          if (next === hidden) return;
+          hidden = next;
+          gsap.to(controls, { y: next ? -96 : 0, duration: canMove() ? 0.35 : 0, overwrite: true });
+        };
+        const show = () => hide(false);
+        ScrollTrigger.create({
+          start: 0,
+          end: 'max',
+          onUpdate: (self) => hide(self.scroll() > 160 && self.direction === 1 && !controls.matches(':focus-within')),
+        });
+        controls.addEventListener('focusin', show);
+        return () => controls.removeEventListener('focusin', show);
+      });
+    },
+    { scope },
+  );
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION, () => {
+        gsap.to('[data-top]', { y: scrolled ? -28 : 0, duration: 0.45, stagger: 0.03 });
+      });
+      gsap.to('[data-top]', { autoAlpha: scrolled ? 0 : 1, duration: 0.3 });
+    },
+    { scope, dependencies: [scrolled] },
+  );
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass-nav py-3 border-b border-white/10 shadow-lg shadow-black/40' : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, '#home')}
-            className="flex items-center gap-2.5 sm:gap-3 group min-w-0"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#12151A] border border-[#FF2D20]/40 flex items-center justify-center text-[#FF2D20] font-bold font-mono text-lg group-hover:border-[#FF2D20] group-hover:shadow-[0_0_15px_rgba(255,45,32,0.4)] transition-all flex-shrink-0">
-              {personalInfo.logoText}
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-bold text-white text-sm sm:text-base tracking-tight leading-none group-hover:text-[#FF2D20] transition-colors truncate">
-                {personalInfo.name}
-              </span>
-              <span className="text-xs text-gray-400 font-mono mt-1 truncate">
-                PHP / Laravel Developer
-              </span>
-            </div>
+    <>
+      <header ref={scope} className="pointer-events-none fixed inset-x-0 top-0 z-50 *:pointer-events-auto">
+        <div className="wrap pointer-events-none! flex items-center justify-between py-5 *:pointer-events-auto">
+          <a data-top href="#home" className="flex items-center gap-3" aria-label={`${personalInfo.name}, back to top`}>
+            <span className="display grid size-12 place-items-center rounded-full bg-flood text-lg text-on-flood">{personalInfo.logoText}</span>
+            <span className="hidden font-bold text-ink sm:block">{personalInfo.name}</span>
           </a>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#12151A]/80 border border-white/10 rounded-full px-4 py-1.5 backdrop-blur-md">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className={`px-3 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
-                  activeSection === link.id
-                    ? 'text-white bg-[#FF2D20]/20 border border-[#FF2D20]/40 text-[#FF2D20]'
-                    : 'text-gray-400 hover:text-white hover:bg-white/5'
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
-
-          {/* Right CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <button
-              onClick={() => {
-                const contactEl = document.getElementById('contact');
-                if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
-                else onOpenContact();
-              }}
-              className="btn btn-primary"
-            >
-              <span>Let's Talk</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-              aria-expanded={mobileMenuOpen}
-              className="p-2 rounded-xl bg-[#12151A] border border-white/10 text-gray-300 hover:text-white hover:border-[#FF2D20]/50 transition-all cursor-pointer"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-[#FF2D20]" /> : <Menu className="w-6 h-6" />}
-            </button>
+          <div data-controls className="flex items-center gap-2.5">
+            <nav aria-label="Main" className="mr-5 hidden gap-7 lg:flex">
+              {quickLinks.map((link) => (
+                <a key={link.name} data-top href={link.href} className="py-2 font-semibold text-ink transition-colors hover:text-accent">
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+            <ThemeToggle />
+            <Magnetic>
+              <button onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-haspopup="dialog" className="round-btn">
+                <Menu className="size-5" />
+              </button>
+            </Magnetic>
           </div>
         </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden glass-nav border-b border-white/10 px-4 pt-3 pb-6 space-y-2 animate-in slide-in-from-top-5 duration-200">
-          <div className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className={`px-4 py-2.5 rounded-xl text-base font-medium transition-all ${
-                  activeSection === link.id
-                    ? 'bg-[#FF2D20]/20 text-[#FF2D20] border border-[#FF2D20]/30'
-                    : 'text-gray-300 hover:bg-white/5 hover:text-white'
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
-
-          <div className="pt-3 border-t border-white/10">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                const contactEl = document.getElementById('contact');
-                if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="btn btn-primary w-full"
-            >
-              <span>Let's Talk</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
-    </header>
+      </header>
+      {menuOpen && <SiteMenu onClosed={() => setMenuOpen(false)} />}
+    </>
   );
 };

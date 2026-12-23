@@ -6,7 +6,7 @@ Live site: https://tanveerhusen-portfolio.vercel.app/
 
 ## Tech
 
-React 19, TypeScript, Vite, Tailwind CSS 4, and a small Express + Nodemailer API for the contact form.
+React 19, TypeScript, Vite, Tailwind CSS 4, GSAP, and a small Express + Nodemailer API for the contact form.
 
 ## Run locally
 

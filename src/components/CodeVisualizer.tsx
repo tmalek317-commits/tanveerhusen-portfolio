@@ -75,25 +75,22 @@ Route::middleware(['auth:sanctum', 'permission:manage-contractors'])
      });`;
 
   return (
-    <div className="w-full max-w-2xl mx-auto rounded-2xl bg-[#0F1115] border border-white/10 overflow-hidden code-window">
+    <div className="w-full max-w-2xl mx-auto rounded-2xl bg-surface border border-line overflow-hidden code-window">
       {/* Window Header */}
-      <div className="bg-[#12151A] px-4 py-3 border-b border-white/10 flex flex-col items-start gap-2.5">
+      <div className="bg-card px-4 py-3 border-b border-line flex flex-col items-start gap-2.5">
         <div className="flex items-center gap-2 max-w-full overflow-hidden">
-          <div className="w-3 h-3 rounded-full bg-[#FF5F56] flex-shrink-0"></div>
-          <div className="w-3 h-3 rounded-full bg-[#FFBD2E] flex-shrink-0"></div>
-          <div className="w-3 h-3 rounded-full bg-[#27C93F] flex-shrink-0"></div>
-          <span className="ml-1 font-mono text-xs text-gray-400 font-semibold flex items-center gap-1.5 truncate">
-            <Code2 className="w-3.5 h-3.5 text-[#FF2D20] flex-shrink-0" />
+          <span className="ml-1 text-xs text-muted font-semibold flex items-center gap-1.5 truncate">
+            <Code2 className="w-3.5 h-3.5 text-accent flex-shrink-0" />
             <span>Sample Laravel code</span>
           </span>
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex items-center bg-[#08090B] p-1 rounded-lg border border-white/10 text-xs font-mono w-full sm:w-auto overflow-x-auto scrollbar-none">
+        <div className="flex items-center bg-page p-1 rounded-lg border border-line text-xs w-full sm:w-auto overflow-x-auto scrollbar-none">
           <button
             onClick={() => setActiveTab('php')}
             className={`px-3 py-2 rounded transition-colors cursor-pointer flex-shrink-0 ${
-              activeTab === 'php' ? 'bg-[#FF2D20]/20 text-[#FF2D20] font-semibold' : 'text-gray-400 hover:text-white'
+              activeTab === 'php' ? 'bg-accent/20 text-accent font-semibold' : 'text-muted hover:text-ink'
             }`}
           >
             Controller.php
@@ -101,7 +98,7 @@ Route::middleware(['auth:sanctum', 'permission:manage-contractors'])
           <button
             onClick={() => setActiveTab('api')}
             className={`px-3 py-2 rounded transition-colors cursor-pointer flex-shrink-0 ${
-              activeTab === 'api' ? 'bg-[#FF2D20]/20 text-[#FF2D20] font-semibold' : 'text-gray-400 hover:text-white'
+              activeTab === 'api' ? 'bg-accent/20 text-accent font-semibold' : 'text-muted hover:text-ink'
             }`}
           >
             api.php
@@ -109,7 +106,7 @@ Route::middleware(['auth:sanctum', 'permission:manage-contractors'])
           <button
             onClick={() => setActiveTab('architecture')}
             className={`px-3 py-2 rounded transition-colors cursor-pointer flex-shrink-0 ${
-              activeTab === 'architecture' ? 'bg-[#FF2D20]/20 text-[#FF2D20] font-semibold' : 'text-gray-400 hover:text-white'
+              activeTab === 'architecture' ? 'bg-accent/20 text-accent font-semibold' : 'text-muted hover:text-ink'
             }`}
           >
             Workflow
@@ -118,25 +115,25 @@ Route::middleware(['auth:sanctum', 'permission:manage-contractors'])
       </div>
 
       {/* Code Editor Body */}
-      <div className="p-4 sm:p-5 font-mono text-xs sm:text-sm bg-[#08090B] min-h-[320px] flex flex-col justify-between">
+      <div className="p-4 sm:p-5 text-xs sm:text-sm bg-page min-h-[320px] flex flex-col justify-between">
         {activeTab === 'php' && (
           <div className="relative">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 pb-2 border-b border-white/5 text-gray-400 text-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 pb-2 border-b border-line/60 text-muted text-xs">
               <span className="truncate">App/Http/Controllers/Api/BusinessWorkflowController.php</span>
-              <span className="text-[#FF2D20] font-semibold flex-shrink-0">PHP 8.2 • Laravel 10.x</span>
+              <span className="text-accent font-semibold flex-shrink-0">PHP 8.2 • Laravel 10.x</span>
             </div>
-            <pre className="text-gray-300 overflow-x-auto leading-relaxed max-h-[260px] scrollbar-thin">
+            <pre className="text-body overflow-x-auto leading-relaxed max-h-[260px] scrollbar-thin">
               <code>
                 {phpSnippet.split('\n').map((line, idx) => (
                   <div key={idx} className="flex">
-                    <span className="w-8 text-gray-500 select-none text-right pr-3">{idx + 1}</span>
+                    <span className="w-8 text-muted select-none text-right pr-3">{idx + 1}</span>
                     <span className="flex-1">
                       {line.includes('class') || line.includes('function') || line.includes('namespace') || line.includes('return') ? (
-                        <span className="text-[#FF2D20] font-semibold">{line}</span>
+                        <span className="text-accent font-semibold">{line}</span>
                       ) : line.includes('//') ? (
-                        <span className="text-gray-400 italic">{line}</span>
+                        <span className="text-muted italic">{line}</span>
                       ) : line.includes('$validated') || line.includes('$status') ? (
-                        <span className="text-amber-300">{line}</span>
+                        <span className="text-code">{line}</span>
                       ) : (
                         <span>{line}</span>
                       )}
@@ -150,11 +147,11 @@ Route::middleware(['auth:sanctum', 'permission:manage-contractors'])
 
         {activeTab === 'api' && (
           <div className="relative">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 pb-2 border-b border-white/5 text-gray-400 text-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 pb-2 border-b border-line/60 text-muted text-xs">
               <span>routes/api.php</span>
-              <span className="text-emerald-400 font-semibold">Sanctum Auth & RBAC Permissions</span>
+              <span className="text-ok font-semibold">Sanctum Auth & RBAC Permissions</span>
             </div>
-            <pre className="text-gray-300 overflow-x-auto leading-relaxed">
+            <pre className="text-body overflow-x-auto leading-relaxed">
               <code>{apiSnippet}</code>
             </pre>
           </div>
@@ -162,12 +159,12 @@ Route::middleware(['auth:sanctum', 'permission:manage-contractors'])
 
         {activeTab === 'architecture' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between text-xs text-gray-400">
+            <div className="flex items-center justify-between text-xs text-muted">
               <span>Real-World Business Architecture Visual</span>
               <button
                 onClick={runSimulation}
                 disabled={isRunningSim}
-                className="px-3 py-1 rounded bg-[#DC2418] text-white text-xs font-sans font-medium flex items-center gap-1.5 hover:bg-[#B91C12] transition-all cursor-pointer disabled:opacity-50"
+                className="px-3 py-1 rounded bg-btn text-on-btn text-xs font-sans font-medium flex items-center gap-1.5 hover:bg-btn-hover transition-all cursor-pointer disabled:opacity-50"
               >
                 <Play className="w-3 h-3 fill-current" />
                 {isRunningSim ? 'Simulating Workflow...' : 'Simulate Request'}
@@ -175,52 +172,52 @@ Route::middleware(['auth:sanctum', 'permission:manage-contractors'])
             </div>
 
             {/* Architecture Flow Visual */}
-            <div className="p-4 rounded-xl bg-[#12151A] border border-white/10 space-y-3 overflow-x-auto scrollbar-thin">
+            <div className="p-4 rounded-xl bg-card border border-line space-y-3 overflow-x-auto scrollbar-thin">
               <div className="flex items-center justify-between gap-1 text-xs min-w-[460px]">
                 <div className={`p-2.5 rounded-lg border text-center transition-all ${
-                  simStep === 1 ? 'border-[#FF2D20] bg-[#FF2D20]/20 text-white shadow-[0_0_15px_rgba(255,45,32,0.5)]' : 'border-white/10 bg-[#08090B] text-gray-400'
+                  simStep === 1 ? 'border-accent bg-accent/20 text-ink' : 'border-line bg-page text-muted'
                 }`}>
-                  <Code2 className="w-4 h-4 mx-auto mb-1 text-[#FF2D20]" />
+                  <Code2 className="w-4 h-4 mx-auto mb-1 text-accent" />
                   Laravel Core
                 </div>
-                <ArrowRight className={`w-3.5 h-3.5 ${simStep >= 1 ? 'text-[#FF2D20]' : 'text-gray-500'}`} />
+                <ArrowRight className={`w-3.5 h-3.5 ${simStep >= 1 ? 'text-accent' : 'text-muted'}`} />
                 
                 <div className={`p-2.5 rounded-lg border text-center transition-all ${
-                  simStep === 2 ? 'border-[#FF2D20] bg-[#FF2D20]/20 text-white shadow-[0_0_15px_rgba(255,45,32,0.5)]' : 'border-white/10 bg-[#08090B] text-gray-400'
+                  simStep === 2 ? 'border-accent bg-accent/20 text-ink' : 'border-line bg-page text-muted'
                 }`}>
-                  <Layers className="w-4 h-4 mx-auto mb-1 text-amber-400" />
+                  <Layers className="w-4 h-4 mx-auto mb-1 text-accent" />
                   Business Logic
                 </div>
-                <ArrowRight className={`w-3.5 h-3.5 ${simStep >= 2 ? 'text-[#FF2D20]' : 'text-gray-500'}`} />
+                <ArrowRight className={`w-3.5 h-3.5 ${simStep >= 2 ? 'text-accent' : 'text-muted'}`} />
 
                 <div className={`p-2.5 rounded-lg border text-center transition-all ${
-                  simStep === 3 ? 'border-[#FF2D20] bg-[#FF2D20]/20 text-white shadow-[0_0_15px_rgba(255,45,32,0.5)]' : 'border-white/10 bg-[#08090B] text-gray-400'
+                  simStep === 3 ? 'border-accent bg-accent/20 text-ink' : 'border-line bg-page text-muted'
                 }`}>
-                  <Webhook className="w-4 h-4 mx-auto mb-1 text-sky-400" />
+                  <Webhook className="w-4 h-4 mx-auto mb-1 text-accent" />
                   REST API
                 </div>
-                <ArrowRight className={`w-3.5 h-3.5 ${simStep >= 3 ? 'text-[#FF2D20]' : 'text-gray-500'}`} />
+                <ArrowRight className={`w-3.5 h-3.5 ${simStep >= 3 ? 'text-accent' : 'text-muted'}`} />
 
                 <div className={`p-2.5 rounded-lg border text-center transition-all ${
-                  simStep === 4 ? 'border-[#FF2D20] bg-[#FF2D20]/20 text-white shadow-[0_0_15px_rgba(255,45,32,0.5)]' : 'border-white/10 bg-[#08090B] text-gray-400'
+                  simStep === 4 ? 'border-accent bg-accent/20 text-ink' : 'border-line bg-page text-muted'
                 }`}>
-                  <Database className="w-4 h-4 mx-auto mb-1 text-indigo-400" />
+                  <Database className="w-4 h-4 mx-auto mb-1 text-accent" />
                   MySQL DB
                 </div>
-                <ArrowRight className={`w-3.5 h-3.5 ${simStep >= 4 ? 'text-[#FF2D20]' : 'text-gray-500'}`} />
+                <ArrowRight className={`w-3.5 h-3.5 ${simStep >= 4 ? 'text-accent' : 'text-muted'}`} />
 
                 <div className={`p-2.5 rounded-lg border text-center transition-all ${
-                  simStep === 5 ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.5)]' : 'border-white/10 bg-[#08090B] text-gray-400'
+                  simStep === 5 ? 'border-ok bg-ok/20 text-ok' : 'border-line bg-page text-muted'
                 }`}>
-                  <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 mx-auto mb-1 text-ok" />
                   Web App
                 </div>
               </div>
 
               {/* Status Simulation Output */}
-              <div className="p-2.5 rounded bg-[#08090B] border border-white/5 font-mono text-xs text-gray-400 flex items-center justify-between">
+              <div className="p-2.5 rounded bg-page border border-line/60 text-xs text-muted flex items-center justify-between">
                 <span>Execution Status:</span>
-                <span className="text-white font-semibold">
+                <span className="text-ink font-semibold">
                   {simStep === 0 && 'Ready for request payload'}
                   {simStep === 1 && '▶ Validating Laravel Sanctum Request...'}
                   {simStep === 2 && '▶ Processing Business Logic Rules & Permissions...'}

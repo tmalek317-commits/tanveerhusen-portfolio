@@ -2,8 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
 import { LinkedInIcon } from './icons/LinkedInIcon';
 import { personalInfo } from '../data/portfolioData';
+import { useReveal } from '../hooks/useReveal';
 
 export const Contact: React.FC = () => {
+  const scope = useReveal<HTMLElement>();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -120,69 +122,57 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-16 md:py-20 bg-[#08090B] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FF2D20]/10 border border-[#FF2D20]/20 text-[#FF2D20] text-xs font-mono font-semibold uppercase">
-            <Mail className="w-3.5 h-3.5" />
-            Get In Touch
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Let's Build Something Useful.
-          </h2>
-          <p className="text-gray-400 text-base">
-            Have a Laravel/PHP project, backend requirement, or business application idea? Let's connect and discuss how I can help.
-          </p>
-        </div>
+    <section id="contact" ref={scope} className="border-t border-line bg-surface py-24 md:py-36">
+      <div className="wrap">
+        <h2 data-lines className="display text-ink text-[clamp(2.9rem,9.4vw,9.5rem)]">
+          Let's build something <span className="text-accent">useful.</span>
+        </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
+        <div className="mt-14 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-16">
+
           {/* Left Column - Contact Details */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            <div className="glass-card p-6 sm:p-8 rounded-2xl border border-white/10 space-y-6 red-border-glow">
-              <h3 className="text-xl font-bold text-white tracking-wide border-b border-white/10 pb-4">
-                Contact Information
-              </h3>
+          <div data-rise className="lg:col-span-5">
+            <div className="space-y-8">
+              <p className="max-w-md text-lg leading-relaxed text-body">
+                Have a Laravel/PHP project, backend requirement, or business application idea? Let's connect and discuss how I can help.
+              </p>
 
               <div className="space-y-5">
                 
                 {/* Email */}
-                <div className="flex items-start gap-4 group">
-                  <div className="p-3 rounded-xl bg-[#08090B] border border-white/10 text-[#FF2D20] group-hover:border-[#FF2D20]/50 transition-colors">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="p-3 rounded-full bg-page border border-line text-accent">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="flex-1">
-                    <span className="text-xs text-gray-400 font-mono block">Email Address</span>
+                    <span className="text-xs text-muted block">Email Address</span>
                     <a
                       href={`mailto:${personalInfo.email}`}
-                      className="text-white font-medium hover:text-[#FF2D20] transition-colors break-all"
+                      className="text-ink font-medium hover:text-accent transition-colors inline-block py-1 break-all max-sm:text-[min(0.94rem,3.75vw)]"
                     >
                       {personalInfo.email}
                     </a>
                   </div>
                   <button
                     onClick={handleCopyEmail}
-                    className="p-1.5 rounded bg-[#08090B] border border-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                    className="p-1.5 rounded bg-page border border-control text-muted hover:text-ink hover:border-accent transition-colors cursor-pointer"
                     title="Copy Email"
                     aria-label="Copy email address"
                   >
-                    {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    {copiedEmail ? <Check className="w-4 h-4 text-ok" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
 
                 {/* Phone */}
-                <div className="flex items-start gap-4 group">
-                  <div className="p-3 rounded-xl bg-[#08090B] border border-white/10 text-amber-400 group-hover:border-amber-400/50 transition-colors">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="p-3 rounded-full bg-page border border-line text-accent">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs text-gray-400 font-mono block">Phone Number</span>
+                    <span className="text-xs text-muted block">Phone Number</span>
                     <a
                       href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-                      className="text-white font-medium hover:text-amber-400 transition-colors font-mono inline-block py-1"
+                      className="text-ink font-medium hover:text-accent transition-colors inline-block py-1"
                     >
                       {personalInfo.phone}
                     </a>
@@ -190,30 +180,30 @@ export const Contact: React.FC = () => {
                 </div>
 
                 {/* Location */}
-                <div className="flex items-start gap-4 group">
-                  <div className="p-3 rounded-xl bg-[#08090B] border border-white/10 text-sky-400 group-hover:border-sky-400/50 transition-colors">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="p-3 rounded-full bg-page border border-line text-accent">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs text-gray-400 font-mono block">Location</span>
-                    <span className="text-white font-medium">
+                    <span className="text-xs text-muted block">Location</span>
+                    <span className="text-ink font-medium">
                       {personalInfo.location}
                     </span>
                   </div>
                 </div>
 
                 {/* LinkedIn */}
-                <div className="flex items-start gap-4 group">
-                  <div className="p-3 rounded-xl bg-[#08090B] border border-white/10 text-indigo-400 group-hover:border-indigo-400/50 transition-colors">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="p-3 rounded-full bg-page border border-line text-accent">
                     <LinkedInIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs text-gray-400 font-mono block">LinkedIn Profile</span>
+                    <span className="text-xs text-muted block">LinkedIn Profile</span>
                     <a
                       href={personalInfo.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white font-medium hover:text-[#FF2D20] transition-colors break-all"
+                      className="text-ink font-medium hover:text-accent transition-colors inline-block py-1 break-all max-sm:text-[min(0.94rem,3.75vw)]"
                     >
                       {personalInfo.linkedinDisplay}
                     </a>
@@ -222,29 +212,26 @@ export const Contact: React.FC = () => {
 
               </div>
 
-              {/* Status Note */}
-              <div className="pt-4 border-t border-white/10">
-                <div className="p-3.5 rounded-xl bg-[#08090B] border border-emerald-500/30 text-xs text-emerald-300 font-mono flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                  <span>Available for Full-time Roles & Business Projects</span>
-                </div>
-              </div>
+              <p className="flex items-center gap-2.5 font-semibold text-ok">
+                <span className="size-2 rounded-full bg-ok" />
+                Available for full-time roles & business projects
+              </p>
 
             </div>
 
           </div>
 
           {/* Right Column - Contact Form */}
-          <div className="lg:col-span-7">
-            <div className="glass-card p-6 sm:p-8 rounded-2xl border border-white/10">
+          <div data-rise className="lg:col-span-7">
+            <div>
               
               {status === 'success' ? (
                 <div className="p-8 text-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 text-emerald-400 flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-ok/20 border-2 border-ok text-ok flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 ref={successRef} tabIndex={-1} className="text-2xl font-bold text-white focus:outline-none">Message Sent Successfully!</h3>
-                  <p className="text-gray-300 text-sm max-w-md mx-auto">
+                  <h3 ref={successRef} tabIndex={-1} className="text-2xl font-bold text-ink focus:outline-none">Message Sent Successfully!</h3>
+                  <p className="text-body text-sm max-w-md mx-auto">
                     Thank you for reaching out. I have received your message and will respond promptly via email.
                   </p>
                   <button
@@ -256,14 +243,12 @@ export const Contact: React.FC = () => {
                 </div>
               ) : (
                 <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <h3 className="text-xl font-bold text-white tracking-wide border-b border-white/10 pb-4">
-                    Send a Message
-                  </h3>
+                  <h3 className="text-xl font-bold text-ink">Send a message</h3>
 
                   {/* Name & Email Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-name" className="text-xs font-mono text-gray-300 font-semibold block">
+                      <label htmlFor="contact-name" className="text-xs text-body font-semibold block">
                         Your Name *
                       </label>
                       <input
@@ -278,19 +263,19 @@ export const Contact: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Rahul Sharma"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#08090B] border text-white text-sm focus:outline-none focus:border-[#FF2D20] transition-colors ${
-                          errors.name ? 'border-rose-500' : 'border-white/10'
+                        className={`w-full px-4 py-3 rounded-xl bg-page border text-ink text-base focus:outline-none focus:border-accent transition-colors ${
+                          errors.name ? 'border-error focus:border-error! focus:ring-2 focus:ring-error/40' : 'border-muted/70'
                         }`}
                       />
                       {errors.name && (
-                        <p id="contact-name-error" className="text-xs text-rose-400 font-mono flex items-center gap-1">
+                        <p id="contact-name-error" className="text-xs font-semibold text-error flex items-center gap-1">
                           <AlertCircle className="w-3 h-3" /> {errors.name}
                         </p>
                       )}
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-email" className="text-xs font-mono text-gray-300 font-semibold block">
+                      <label htmlFor="contact-email" className="text-xs text-body font-semibold block">
                         Your Email *
                       </label>
                       <input
@@ -305,12 +290,12 @@ export const Contact: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. rahul@example.com"
-                        className={`w-full px-4 py-3 rounded-xl bg-[#08090B] border text-white text-sm focus:outline-none focus:border-[#FF2D20] transition-colors ${
-                          errors.email ? 'border-rose-500' : 'border-white/10'
+                        className={`w-full px-4 py-3 rounded-xl bg-page border text-ink text-base focus:outline-none focus:border-accent transition-colors ${
+                          errors.email ? 'border-error focus:border-error! focus:ring-2 focus:ring-error/40' : 'border-muted/70'
                         }`}
                       />
                       {errors.email && (
-                        <p id="contact-email-error" className="text-xs text-rose-400 font-mono flex items-center gap-1">
+                        <p id="contact-email-error" className="text-xs font-semibold text-error flex items-center gap-1">
                           <AlertCircle className="w-3 h-3" /> {errors.email}
                         </p>
                       )}
@@ -319,7 +304,7 @@ export const Contact: React.FC = () => {
 
                   {/* Subject */}
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-subject" className="text-xs font-mono text-gray-300 font-semibold block">
+                    <label htmlFor="contact-subject" className="text-xs text-body font-semibold block">
                       Subject *
                     </label>
                     <input
@@ -333,12 +318,12 @@ export const Contact: React.FC = () => {
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="e.g. Laravel Project / Opportunity Discussion"
-                      className={`w-full px-4 py-3 rounded-xl bg-[#08090B] border text-white text-sm focus:outline-none focus:border-[#FF2D20] transition-colors ${
-                        errors.subject ? 'border-rose-500' : 'border-white/10'
+                      className={`w-full px-4 py-3 rounded-xl bg-page border text-ink text-base focus:outline-none focus:border-accent transition-colors ${
+                        errors.subject ? 'border-error focus:border-error! focus:ring-2 focus:ring-error/40' : 'border-muted/70'
                       }`}
                     />
                     {errors.subject && (
-                      <p id="contact-subject-error" className="text-xs text-rose-400 font-mono flex items-center gap-1">
+                      <p id="contact-subject-error" className="text-xs font-semibold text-error flex items-center gap-1">
                         <AlertCircle className="w-3 h-3" /> {errors.subject}
                       </p>
                     )}
@@ -346,7 +331,7 @@ export const Contact: React.FC = () => {
 
                   {/* Message */}
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-message" className="text-xs font-mono text-gray-300 font-semibold block">
+                    <label htmlFor="contact-message" className="text-xs text-body font-semibold block">
                       Message *
                     </label>
                     <textarea
@@ -360,21 +345,21 @@ export const Contact: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Briefly describe your application requirements or discussion topic..."
-                      className={`w-full px-4 py-3 rounded-xl bg-[#08090B] border text-white text-sm focus:outline-none focus:border-[#FF2D20] transition-colors resize-none ${
-                        errors.message ? 'border-rose-500' : 'border-white/10'
+                      className={`w-full px-4 py-3 rounded-xl bg-page border text-ink text-base focus:outline-none focus:border-accent transition-colors resize-none ${
+                        errors.message ? 'border-error focus:border-error! focus:ring-2 focus:ring-error/40' : 'border-muted/70'
                       }`}
                     ></textarea>
                     {errors.message && (
-                      <p id="contact-message-error" className="text-xs text-rose-400 font-mono flex items-center gap-1">
+                      <p id="contact-message-error" className="text-xs font-semibold text-error flex items-center gap-1">
                         <AlertCircle className="w-3 h-3" /> {errors.message}
                       </p>
                     )}
                   </div>
 
                   {status === 'error' && (
-                    <div role="alert" className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/40 text-sm text-rose-200">
+                    <div role="alert" className="p-4 rounded-xl bg-error/5 border border-error text-sm font-semibold text-error">
                       {submitError} Your text is still here. You can try again or{' '}
-                      <a href={mailtoUrl} className="font-semibold text-white underline">
+                      <a href={mailtoUrl} className="font-semibold text-ink underline">
                         send it from your email app
                       </a>
                       .

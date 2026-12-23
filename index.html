@@ -1,9 +1,18 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2308090B%22/><text x=%2250%22 y=%2265%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2250%22 fill=%22%23FF2D20%22 text-anchor=%22middle%22>TM</text></svg>" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23050505%22/><text x=%2250%22 y=%2265%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2250%22 fill=%22%23E6C785%22 text-anchor=%22middle%22>TM</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set the theme before first paint: the visitor's saved choice, or their device setting
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : light ? 'light' : 'dark';
+      })();
+    </script>
     <title>Tanveerhusen Malek | PHP / Laravel Backend Developer</title>
     <meta name="description" content="Portfolio of Tanveerhusen Malek, a PHP / Laravel Backend Developer with 2+ years of experience in Core PHP, Laravel, Symfony, MySQL, REST APIs and business web applications." />
     <meta name="author" content="Tanveerhusen Malek" />
@@ -19,14 +28,23 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tanveerhusen-portfolio.vercel.app/" />
     <meta property="og:title" content="Tanveerhusen Malek | PHP / Laravel Backend Developer" />
-    <meta property="og:description" content="Backend-focused developer building practical business applications, API integrations, database-driven systems, and secure application workflows." />
+    <meta property="og:description" content="I build and maintain patient, clinic and contractor management systems with Laravel and PHP, including the REST APIs, MySQL databases and role-based access behind them." />
     
-    <!-- Google Fonts: Inter & Fira Code -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tanveerhusen Malek",
+        "jobTitle": "PHP / Laravel Backend Developer",
+        "url": "https://tanveerhusen-portfolio.vercel.app/",
+        "sameAs": ["https://www.linkedin.com/in/tanveer-malek-86603b264"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Kalol", "addressRegion": "Gujarat", "addressCountry": "IN" },
+        "knowsAbout": ["PHP", "Laravel", "Symfony", "CodeIgniter", "MySQL", "REST APIs"]
+      }
+    </script>
   </head>
-  <body class="bg-[#08090B] text-[#F5F5F5] font-sans antialiased selection:bg-[#FF2D20]/30 selection:text-white">
+  <body class="bg-page text-body font-sans antialiased selection:bg-accent/30">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,98 +1,94 @@
-import React from 'react';
-import { Mail, ArrowUp } from 'lucide-react';
-import { LinkedInIcon } from './icons/LinkedInIcon';
+import { useRef } from 'react';
+import { ArrowUp } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { gsap, MOTION, POINTER, SplitText, useGSAP } from '../lib/gsap';
+import { Magnetic } from './motion/Magnetic';
 
-export const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+const links = [
+  { name: 'About', id: 'about' },
+  { name: 'Projects', id: 'work' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Education', id: 'education' },
+  { name: 'Contact', id: 'contact' },
+];
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+export const Footer = () => {
+  const scope = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const name = scope.current!.querySelector<HTMLElement>('[data-name]')!;
+      const split = SplitText.create(name, { type: 'words,chars', aria: 'none' });
+      const mm = gsap.matchMedia();
+
+      mm.add(MOTION, () => {
+        gsap.from(split.chars, {
+          yPercent: 105,
+          ease: 'none',
+          stagger: 0.04,
+          scrollTrigger: { trigger: name, start: 'top bottom', end: 'bottom bottom', scrub: 0.5 },
+        });
+      });
+
+      // Letters widen as the pointer passes, using the font's own width axis
+      mm.add(POINTER, () => {
+        const chars = split.chars as HTMLElement[];
+        const setters = chars.map((char) => gsap.quickTo(char, '--w', { duration: 0.5 }));
+        const move = (e: PointerEvent) =>
+          chars.forEach((char, i) => {
+            const box = char.getBoundingClientRect();
+            const near = 1 - Math.min(Math.abs(e.clientX - box.left - box.width / 2) / 240, 1);
+            setters[i](90 + near * 35);
+          });
+        const leave = () => setters.forEach((set) => set(90));
+        gsap.set(chars, { '--w': 90 });
+        name.addEventListener('pointermove', move);
+        name.addEventListener('pointerleave', leave);
+        return () => {
+          name.removeEventListener('pointermove', move);
+          name.removeEventListener('pointerleave', leave);
+        };
+      });
+
+      return () => split.revert();
+    },
+    { scope },
+  );
 
   return (
-    <footer className="bg-[#08090B] border-t border-white/10 pt-16 pb-12 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/10 items-center">
-          
-          {/* Logo & Info */}
-          <div className="md:col-span-5 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#12151A] border border-[#FF2D20]/40 flex items-center justify-center text-[#FF2D20] font-bold font-mono text-lg">
-                {personalInfo.logoText}
-              </div>
-              <div>
-                <span className="font-bold text-white text-lg tracking-tight block">
-                  {personalInfo.name}
-                </span>
-                <span className="text-xs text-[#FF2D20] font-mono font-semibold">
-                  {personalInfo.title}
-                </span>
-              </div>
-            </div>
-            <p className="text-xs text-gray-400 max-w-sm leading-relaxed">
-              Backend-focused developer building practical business applications, API integrations, database systems, and secure application workflows.
-            </p>
-          </div>
+    <footer ref={scope} className="overflow-clip border-t border-line bg-page pt-14">
+      <div className="wrap flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <p className="max-w-sm leading-relaxed text-body">
+          Laravel and PHP developer based in {personalInfo.location}, open to full-time roles and business projects.
+        </p>
 
-          {/* Quick Nav */}
-          <div className="md:col-span-4 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-gray-400">
-            <a href="#home" onClick={(e) => handleNavClick(e, '#home')} className="py-2 hover:text-[#FF2D20] transition-colors">Home</a>
-            <a href="#about" onClick={(e) => handleNavClick(e, '#about')} className="py-2 hover:text-[#FF2D20] transition-colors">About</a>
-            <a href="#skills" onClick={(e) => handleNavClick(e, '#skills')} className="py-2 hover:text-[#FF2D20] transition-colors">Skills</a>
-            <a href="#experience" onClick={(e) => handleNavClick(e, '#experience')} className="py-2 hover:text-[#FF2D20] transition-colors">Experience</a>
-            <a href="#work" onClick={(e) => handleNavClick(e, '#work')} className="py-2 hover:text-[#FF2D20] transition-colors">Work</a>
-            <a href="#education" onClick={(e) => handleNavClick(e, '#education')} className="py-2 hover:text-[#FF2D20] transition-colors">Education</a>
-            <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="py-2 hover:text-[#FF2D20] transition-colors">Contact</a>
-          </div>
+        <nav aria-label="Footer" className="flex max-w-sm flex-wrap gap-x-7 gap-y-1">
+          {links.map((link) => (
+            <a key={link.id} href={`#${link.id}`} className="py-1.5 font-semibold text-ink transition-colors hover:text-accent">{link.name}</a>
+          ))}
+        </nav>
 
-          {/* Social Links & Back to top */}
-          <div className="md:col-span-3 flex items-center md:justify-end gap-3">
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="p-3 rounded-xl bg-[#12151A] border border-white/10 text-gray-400 hover:text-[#FF2D20] hover:border-[#FF2D20]/40 transition-colors"
-              title="Email Tanveerhusen"
-            >
-              <Mail className="w-4 h-4" />
+        <div className="flex items-center gap-6 font-semibold text-ink">
+          <a href={`mailto:${personalInfo.email}`} className="py-1.5 transition-colors hover:text-accent">Email</a>
+          <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="py-1.5 transition-colors hover:text-accent">LinkedIn</a>
+          <Magnetic>
+            <a href="#home" aria-label="Back to top" className="round-btn">
+              <ArrowUp className="size-5" />
             </a>
-
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-xl bg-[#12151A] border border-white/10 text-gray-400 hover:text-[#FF2D20] hover:border-[#FF2D20]/40 transition-colors"
-              title="LinkedIn Profile"
-            >
-              <LinkedInIcon className="w-4 h-4" />
-            </a>
-
-            <button
-              onClick={scrollToTop}
-              className="p-3 rounded-xl bg-[#FF2D20]/15 border border-[#FF2D20]/40 text-[#FF2D20] hover:bg-[#FF2D20] hover:text-white transition-all cursor-pointer ml-2"
-              title="Back to Top"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </button>
-          </div>
-
+          </Magnetic>
         </div>
+      </div>
 
-        {/* Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-gray-400 gap-4">
-          <p>© 2026 {personalInfo.name}. All rights reserved.</p>
-          <p className="flex items-center gap-1.5">
-            <span>Built with React, TypeScript & Tailwind CSS</span>
-          </p>
-        </div>
+      <p
+        data-name
+        className="display mt-16 whitespace-nowrap text-center text-[9.6vw] leading-[1.05]! text-accent max-sm:whitespace-normal max-sm:text-[15.5vw] [&_*]:[font-stretch:calc(var(--w,90)*1%)]"
+      >
+        {personalInfo.name}
+      </p>
 
+      <div className="wrap border-t border-line py-6 text-center text-sm text-muted">
+        <p>© 2026 {personalInfo.name}. All rights reserved.</p>
       </div>
     </footer>
   );

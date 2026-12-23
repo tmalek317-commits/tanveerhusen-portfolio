@@ -91,19 +91,19 @@ app.post('/api/send-email', emailLimiter, async (req, res) => {
     text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`,
     html: `
       <div style="font-family: 'Segoe UI', Arial, sans-serif; padding: 25px; background-color: #08090B; color: #F5F5F5; border-radius: 12px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
-        <div style="border-bottom: 2px solid #FF2D20; padding-bottom: 12px; margin-bottom: 20px;">
-          <h2 style="color: #FF2D20; margin: 0; font-size: 22px;">New Website Inquiry Received</h2>
+        <div style="border-bottom: 2px solid #E6C785; padding-bottom: 12px; margin-bottom: 20px;">
+          <h2 style="color: #E6C785; margin: 0; font-size: 22px;">New Website Inquiry Received</h2>
           <span style="font-size: 12px; color: #9CA3AF;">Tanveerhusen Malek Developer Portfolio</span>
         </div>
 
         <div style="margin-bottom: 15px;">
           <p style="margin: 5px 0;"><strong>Sender Name:</strong> ${safe.name}</p>
-          <p style="margin: 5px 0;"><strong>Sender Email:</strong> <a href="mailto:${safe.email}" style="color: #FF2D20; text-decoration: none;">${safe.email}</a></p>
+          <p style="margin: 5px 0;"><strong>Sender Email:</strong> <a href="mailto:${safe.email}" style="color: #E6C785; text-decoration: none;">${safe.email}</a></p>
           <p style="margin: 5px 0;"><strong>Subject:</strong> ${safe.subject}</p>
         </div>
 
-        <div style="background-color: #12151A; padding: 18px; border-radius: 8px; border-left: 4px solid #FF2D20; margin-top: 15px;">
-          <h4 style="margin-top: 0; color: #FF2D20; font-size: 14px; text-transform: uppercase;">Message:</h4>
+        <div style="background-color: #12151A; padding: 18px; border-radius: 8px; border-left: 4px solid #E6C785; margin-top: 15px;">
+          <h4 style="margin-top: 0; color: #E6C785; font-size: 14px; text-transform: uppercase;">Message:</h4>
           <p style="white-space: pre-wrap; color: #F5F5F5; line-height: 1.6; margin-bottom: 0;">${safe.message}</p>
         </div>
 

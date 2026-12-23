@@ -1,53 +1,57 @@
-import React from 'react';
-import { User, Code2, MapPin } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { useReveal } from '../hooks/useReveal';
+import { gsap, MOTION, SplitText, useGSAP } from '../lib/gsap';
 
-export const About: React.FC = () => {
+const facts = [
+  { label: 'Experience', value: '2+ years hands-on, including a 6-month internship' },
+  { label: 'Business projects', value: '9+' },
+  { label: 'Core focus', value: 'Laravel & Core PHP development' },
+  { label: 'Location', value: personalInfo.location },
+];
+
+export const About = () => {
+  const scope = useReveal<HTMLElement>();
+
+  // The statement lights up word by word as it is read down the page
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION, () => {
+        SplitText.create('[data-fill]', {
+          type: 'words',
+          aria: 'none',
+          autoSplit: true,
+          onSplit: (split) =>
+            gsap.from(split.words, {
+              opacity: 0.14,
+              ease: 'none',
+              stagger: 0.1,
+              duration: 0.3,
+              scrollTrigger: { trigger: '[data-fill]', start: 'top 80%', end: 'bottom 48%', scrub: true },
+            }),
+        });
+      });
+    },
+    { scope },
+  );
+
   return (
-    <section id="about" className="py-16 md:py-20 bg-[#08090B] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          {/* Left Column - Text Content */}
-          <div className="lg:col-span-8 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FF2D20]/10 border border-[#FF2D20]/20 text-[#FF2D20] text-xs font-mono font-semibold uppercase">
-              <User className="w-3.5 h-3.5" />
-              About Me
+    <section id="about" ref={scope} className="wrap py-24 md:py-36">
+      <h2 data-fill className="display text-ink text-[clamp(1.9rem,4.6vw,4.5rem)] leading-[1.1]!">
+        Backend-focused developer with a passion for building <span className="text-accent">practical web solutions</span>.
+      </h2>
+
+      <div className="mt-16 grid gap-12 md:mt-24 lg:grid-cols-2 lg:gap-24">
+        <p data-rise className="text-lg leading-relaxed text-body">{personalInfo.aboutDetailed}</p>
+
+        <dl>
+          {facts.map((fact) => (
+            <div key={fact.label} className="relative grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <span data-rule className="absolute inset-x-0 top-0 h-px bg-line" />
+              <dt data-rise className="text-muted">{fact.label}</dt>
+              <dd data-rise className="font-semibold text-ink">{fact.value}</dd>
             </div>
-
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Backend-focused developer with a passion for building <span className="text-[#FF2D20]">practical web solutions</span>.
-            </h2>
-
-            <div className="space-y-4 text-gray-300 text-base leading-relaxed">
-              <p>
-                {personalInfo.aboutDetailed}
-              </p>
-            </div>
-          </div>
-
-          {/* Right Column - Quick Specs */}
-          <div className="lg:col-span-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-              <div className="p-4 rounded-xl bg-[#0F1115] border border-white/10 space-y-1">
-                <div className="text-xs text-gray-400 font-mono">Location</div>
-                <div className="text-sm font-semibold text-white flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#FF2D20]" />
-                  {personalInfo.location}
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#0F1115] border border-white/10 space-y-1">
-                <div className="text-xs text-gray-400 font-mono">Core Focus</div>
-                <div className="text-sm font-semibold text-white flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-[#FF2D20]" />
-                  Laravel & Core PHP Development
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

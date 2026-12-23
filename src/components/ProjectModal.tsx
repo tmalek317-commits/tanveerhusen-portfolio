@@ -1,21 +1,45 @@
 import React from 'react';
-import { X, CheckCircle2, ArrowRight, Layers, Cpu, ShieldCheck, Code2 } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { X, CheckCircle2, ArrowRight, Layers } from 'lucide-react';
 import type { Project } from '../types';
 import { useModalDialog } from '../hooks/useModalDialog';
+import { canMove, gsap, useGSAP } from '../lib/gsap';
 
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
 }
 
+const WorkflowSteps = ({ steps }: { steps: string[] }) => (
+  <ol className="flex flex-wrap items-center gap-2 text-sm">
+    {steps.map((step, i) => (
+      <li key={step} className="flex items-center gap-2">
+        {i > 0 && <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-accent" />}
+        <span className="rounded-lg border border-line bg-card px-3.5 py-2 font-medium text-body">{step}</span>
+      </li>
+    ))}
+  </ol>
+);
+
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const dialogRef = useModalDialog(project !== null, onClose);
 
+  useGSAP(() => {
+    if (!project || !canMove()) return;
+    gsap.from(dialogRef.current!.parentElement, { autoAlpha: 0, duration: 0.3 });
+    gsap.fromTo(
+      dialogRef.current,
+      { clipPath: 'inset(100% 0% 0% 0% round 1rem)', y: 80 },
+      { clipPath: 'inset(0% 0% 0% 0% round 1rem)', y: 0, duration: 0.8, ease: 'power4.out', clearProps: 'clipPath,transform' },
+    );
+  }, [project]);
+
   if (!project) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+      data-lenis-prevent
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/70 backdrop-blur-md"
       onMouseDown={(e) => {
         if (e.target !== e.currentTarget) return;
         e.preventDefault(); // keep the focus that closing restores
@@ -30,19 +54,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         aria-modal="true"
         aria-labelledby="project-modal-title"
         tabIndex={-1}
-        className="focus:outline-none bg-[#0F1115] border border-white/15 w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl overflow-y-auto flex flex-col justify-between scrollbar-thin relative text-gray-200"
+        className="focus:outline-none bg-surface border border-line w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl overflow-y-auto flex flex-col justify-between scrollbar-thin relative text-body"
       >
         {/* Header */}
-        <div className="sticky top-0 z-20 bg-[#12151A] px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div className="sticky top-0 z-20 bg-card px-6 py-4 border-b border-line flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="p-2 rounded-lg bg-[#FF2D20]/20 text-[#FF2D20]">
+            <span className="p-2 rounded-lg bg-accent/20 text-accent">
               <Layers className="w-5 h-5" />
             </span>
             <div>
-              <span className="text-xs text-gray-400 font-mono uppercase tracking-wider">
+              <span className="text-sm text-muted">
                 {project.category}
               </span>
-              <h3 id="project-modal-title" className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              <h3 id="project-modal-title" className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
                 {project.name}
               </h3>
             </div>
@@ -51,7 +75,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <button
             onClick={onClose}
             aria-label="Close"
-            className="p-2 rounded-xl bg-[#08090B] border border-white/10 text-gray-400 hover:text-white hover:border-[#FF2D20] transition-all cursor-pointer"
+            className="p-2 rounded-xl bg-page border border-control text-muted hover:text-ink hover:border-accent transition-all cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -62,25 +86,39 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           
           {/* Overview Section */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-[#FF2D20] font-mono uppercase tracking-wider flex items-center gap-2">
-              <Code2 className="w-4 h-4" />
-              Project Overview & Purpose
-            </h4>
-            <p className="text-base sm:text-lg text-gray-200 leading-relaxed bg-[#08090B] p-4 rounded-xl border border-white/5">
+            <h4 className="text-lg font-bold text-ink">Overview</h4>
+            <p className="text-base sm:text-lg text-body leading-relaxed bg-page p-4 rounded-xl border border-line/60">
               {project.description}
             </p>
           </div>
 
+          {/* Screenshots: each opens full size, which matters on a phone */}
+          <div className="space-y-3">
+            <h4 className="text-lg font-bold text-ink">Screens</h4>
+            <div className="space-y-6">
+              {[project.cover, ...project.screens].map((shot) => {
+                const tall = shot.height > shot.width;
+                return (
+                  <figure key={shot.src} className={tall ? 'mx-auto max-w-xs' : undefined}>
+                    <a href={shot.src} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-line transition-colors hover:border-accent">
+                      <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" className="h-auto w-full" />
+                      <span className="sr-only"> (opens full size in a new tab)</span>
+                    </a>
+                    <figcaption className="mt-2 text-sm text-body">{shot.caption}</figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Tech Stack Badges */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-gray-400 font-mono uppercase tracking-wider">
-              Technology Stack
-            </h4>
+            <h4 className="text-lg font-bold text-ink">Technology</h4>
             <div className="flex flex-wrap gap-2.5">
               {project.technology.map((tech, idx) => (
                 <span
                   key={idx}
-                  className="px-3 py-1.5 rounded-lg bg-[#12151A] border border-[#FF2D20]/40 text-[#FF2D20] text-xs font-mono font-semibold"
+                  className="px-3 py-1.5 rounded-lg bg-card border border-accent/40 text-accent text-sm font-semibold"
                 >
                   {tech}
                 </span>
@@ -90,81 +128,35 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           {/* Visual Workflow Diagram */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-sky-400 font-mono uppercase tracking-wider">
-              Primary System Workflow Flowchart
-            </h4>
-            <div className="p-4 sm:p-5 rounded-xl bg-[#08090B] border border-white/10 overflow-x-auto">
-              <div className="flex items-center gap-2 font-mono text-xs text-gray-200 min-w-[550px]">
-                {project.workflow.map((step, idx) => (
-                  <React.Fragment key={idx}>
-                    <div className="px-3.5 py-2 rounded-lg bg-[#12151A] border border-white/10 text-center font-medium shadow-sm flex-shrink-0 text-gray-200">
-                      {step}
-                    </div>
-                    {idx < project.workflow.length - 1 && (
-                      <ArrowRight className="w-4 h-4 text-[#FF2D20] flex-shrink-0" />
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
-
+            <h4 className="text-lg font-bold text-ink">How it works</h4>
+            <div className="space-y-5 rounded-xl border border-line bg-page p-4 sm:p-5">
+              <WorkflowSteps steps={project.workflow} />
               {project.secondaryWorkflow && (
-                <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-2 font-mono text-xs text-gray-200 min-w-[300px]">
-                  <span className="text-gray-400 mr-2 text-xs">Notification Sub-system:</span>
-                  {project.secondaryWorkflow.map((step, idx) => (
-                    <React.Fragment key={idx}>
-                      <div className="px-3 py-1.5 rounded-lg bg-[#12151A] border border-emerald-500/30 text-emerald-300 font-medium flex-shrink-0">
-                        {step}
-                      </div>
-                      {idx < project.secondaryWorkflow!.length - 1 && (
-                        <ArrowRight className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
-                      )}
-                    </React.Fragment>
-                  ))}
+                <div className="space-y-3 border-t border-line pt-4">
+                  <p className="text-sm font-semibold text-accent">{project.secondaryWorkflow.label}</p>
+                  <WorkflowSteps steps={project.secondaryWorkflow.steps} />
                 </div>
               )}
             </div>
           </div>
 
-          {/* Key Features & My Contribution */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-            
-            {/* Key Features */}
-            <div className="space-y-3">
-              <h4 className="text-xs font-bold text-white font-mono uppercase tracking-wider flex items-center gap-2">
-                <Layers className="w-4 h-4 text-amber-400" />
-                Key Work
-              </h4>
-              <div className="space-y-2">
-                {project.keyFeatures.map((feat, idx) => (
-                  <div key={idx} className="p-2.5 rounded-lg bg-[#08090B] border border-white/5 text-xs text-gray-300 flex items-center gap-2.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                    <span>{feat}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* My Contribution */}
-            <div className="space-y-3">
-              <h4 className="text-xs font-bold text-white font-mono uppercase tracking-wider flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-emerald-400" />
-                My Direct Technical Contribution
-              </h4>
-              <div className="p-4 rounded-xl bg-[#08090B] border border-emerald-500/20 text-sm text-emerald-200 leading-relaxed">
-                <p>{project.contribution}</p>
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-2 text-xs text-gray-400 font-mono">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>Backend Operations & MySQL Business Logic</span>
-                </div>
-              </div>
-            </div>
-
+          <div className="space-y-3">
+            <h4 className="text-lg font-bold text-ink">My contribution</h4>
+            <p className="text-base leading-relaxed text-body">{project.contribution}</p>
+            <ul className="grid gap-x-8 gap-y-3 pt-2 md:grid-cols-2">
+              {project.keyFeatures.map((feature) => (
+                <li key={feature} className="flex gap-3 text-base leading-relaxed text-body">
+                  <CheckCircle2 className="mt-1 size-4 shrink-0 text-accent" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
           </div>
 
         </div>
 
         {/* Footer */}
-        <div className="bg-[#12151A] px-6 py-4 border-t border-white/10 flex justify-end">
+        <div className="bg-card px-6 py-4 border-t border-line flex justify-end">
           <button
             onClick={onClose}
             className="btn btn-primary"
@@ -174,6 +166,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };

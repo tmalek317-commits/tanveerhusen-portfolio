@@ -1,3 +1,11 @@
+export interface Screenshot {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -7,7 +15,9 @@ export interface Project {
   keyFeatures: string[];
   contribution: string;
   workflow: string[];
-  secondaryWorkflow?: string[];
+  secondaryWorkflow?: { label: string; steps: string[] };
+  cover: Screenshot;
+  screens: Screenshot[];
   featured: boolean;
 }
 

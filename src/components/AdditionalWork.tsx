@@ -1,51 +1,26 @@
-import React from 'react';
-import { Layers } from 'lucide-react';
 import { additionalProjects } from '../data/portfolioData';
+import { useReveal } from '../hooks/useReveal';
+import { FloodRow } from './FloodRow';
 
-export const AdditionalWork: React.FC = () => {
+export const AdditionalWork = () => {
+  const scope = useReveal<HTMLElement>();
+
   return (
-    <section className="py-16 bg-[#0F1115] border-y border-white/10 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
-          <div>
-            <span className="inline-block px-3 py-1 rounded-md bg-[#FF2D20]/10 border border-[#FF2D20]/20 text-[#FF2D20] text-xs font-mono font-semibold uppercase">
-              Portfolio Breadth
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-2">
-              Additional Project Experience
-            </h2>
-          </div>
-          <p className="text-xs text-gray-400 font-mono max-w-md">
-            These and other business applications contributed to during professional development.
-          </p>
-        </div>
-
-        {/* Compact Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          {additionalProjects.map((proj, idx) => (
-            <div
-              key={idx}
-              className="glass-card p-4 sm:p-5 rounded-xl border border-white/10 flex items-center justify-between hover:border-[#FF2D20]/40 group"
-            >
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-[#08090B] border border-white/10 text-gray-400 group-hover:text-[#FF2D20] group-hover:border-[#FF2D20]/40 transition-all">
-                  <Layers className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-white group-hover:text-[#FF2D20] transition-colors">
-                    {proj.name}
-                  </h3>
-                  <span className="text-xs text-gray-400 font-mono">
-                    {proj.category}
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
+    <section ref={scope} aria-labelledby="more-work" className="bg-surface pb-24 pt-10 md:pb-32 md:pt-24">
+      <div className="wrap mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <h2 id="more-work" data-lines className="display text-ink text-[clamp(1.6rem,3vw,2.75rem)]">Additional project experience</h2>
+        <p data-rise className="max-w-sm text-muted">Other business applications I contributed to during professional development.</p>
       </div>
+      <ul>
+        {additionalProjects.map((project) => (
+          <FloodRow key={project.name} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5 md:py-6">
+            <span className="display text-[clamp(1.6rem,3.6vw,3.25rem)] text-ink transition-all duration-300 group-hover/row:translate-x-4 group-hover/row:text-on-flood">
+              {project.name}
+            </span>
+            <span className="text-muted transition-colors duration-300 group-hover/row:text-on-flood">{project.category}</span>
+          </FloodRow>
+        ))}
+      </ul>
     </section>
   );
 };
